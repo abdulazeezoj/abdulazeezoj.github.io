@@ -17,9 +17,18 @@ Full-Stack AI Engineer with 5+ years of experience building AI-powered applicati
 
 **Computer vision & ML:** PyTorch, TensorFlow, YOLOv8, YOLOv5, MediaPipe, OpenCV, ONNX, Roboflow, LabelImg
 
-**Full-stack, cloud & delivery:** Python, TypeScript, FastAPI, React, Next.js, Node.js, PostgreSQL, MongoDB, Redis, RabbitMQ, Celery, AWS, Azure, GCP, Docker, Keycloak, RBAC, GitLab, CI/CD
+**Full-stack, cloud & delivery:** Python, TypeScript, FastAPI, React, Next.js, Node.js, PostgreSQL, pgvector, MongoDB, Redis, RabbitMQ, Celery, AWS, Azure, GCP, Terraform, Docker, GitHub Actions, GitLab, CI/CD, Keycloak, Cognito, RBAC
 
 ## Professional Experience
+
+### Omdena | Remote, United States ::: 2026 – Present
+
+*AI Engineer and DevOps, Contract*
+
+- Building the PIND AI Service, a permission-aware, source-grounded knowledge assistant for a client's programme portal, using FastAPI, PostgreSQL with pgvector, LangGraph, Taskiq/Redis, and OpenAI. Answers cite only passages found in the turn and say so when evidence is missing.
+- Enforced access on the server before any retrieval, with two-token Cognito validation, membership lookup, organization and document-level permissions, and PostgreSQL row-level security; revoking a share blocks new retrieval immediately.
+- Built the queue-driven ingestion pipeline (parsing, chunking, embedding, permission-tagged indexing) with retries and clear job states, plus per-user and monthly token limits and question analytics.
+- Provisioned the AWS environment with Terraform (ECS Fargate, PostgreSQL, Valkey, S3, Cognito, ECR) and built the GitHub Actions pipeline: tests, image publishing by commit SHA, one-off migration task, digest-pinned deploys, and automatic rollback when verification fails.
 
 ### Vectuan.ai | Remote ::: Mar 2026 – Present
 

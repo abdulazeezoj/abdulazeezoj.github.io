@@ -15,6 +15,7 @@ import { contactHref, site } from "~/lib/site";
 import { cn } from "~/lib/utils";
 
 const links = [
+  { to: "/services", label: "Services" },
   { to: "/projects", label: "Projects" },
   { to: "/blog", label: "Blog" },
   { to: "/about", label: "About" },

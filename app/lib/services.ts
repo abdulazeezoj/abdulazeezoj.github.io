@@ -1,0 +1,65 @@
+/** What I offer. Used by the services page, the structured data and llms.txt, so they never disagree. */
+export type Service = {
+  id: string;
+  name: string;
+  description: string;
+  /** slugs of case studies in content/projects that show this work */
+  examples: string[];
+};
+
+export const services: Service[] = [
+  {
+    id: "knowledge-assistants",
+    name: "Knowledge assistants (RAG) with access control",
+    description:
+      "Assistants that answer from your documents and records, cite their sources, and respect who is allowed to see what. Ingestion pipelines, hybrid search, tenant and document-level permissions, evaluation and guardrails.",
+    examples: ["sancopilot", "f13-datastore", "pind-ai-service", "reproguide"],
+  },
+  {
+    id: "ai-agents",
+    name: "AI agents and workflow automation",
+    description:
+      "Tool-using agents built with LangGraph or plain code, with guardrails, human approval where it matters, and deterministic rules around the model so it can suggest but not overrule.",
+    examples: ["sancopilot", "maihanya"],
+  },
+  {
+    id: "computer-vision",
+    name: "Computer vision",
+    description:
+      "Detection and tracking systems that run in the browser or on a server, from labelling and training to deployment, using YOLO, MediaPipe and OpenCV.",
+    examples: ["retrorehab", "sarkinkofa", "gridscope"],
+  },
+  {
+    id: "cloud-delivery",
+    name: "Cloud delivery and DevOps",
+    description:
+      "Production infrastructure as code on AWS with Terraform, container deployments on ECS, and CI/CD in GitHub Actions with tests, database migrations, health checks and automatic rollback.",
+    examples: ["pind-ai-service", "sancopilot"],
+  },
+  {
+    id: "web-mobile-backends",
+    name: "Web and mobile backends",
+    description:
+      "FastAPI and Next.js applications and APIs, from a first prototype to a live product used on iOS, Android and the web.",
+    examples: ["vegemi", "monovella"],
+  },
+];
+
+export const faqs: { q: string; a: string }[] = [
+  {
+    q: "What kinds of projects do you take on?",
+    a: "AI products that need to work in production: knowledge assistants over private documents, agents that call tools, computer vision, and the cloud infrastructure and pipelines to run them. I can take a project from the first conversation to live in production, or join a team for part of it.",
+  },
+  {
+    q: "Can you work with sensitive or regulated data?",
+    a: "Yes. I have built assistants for a financial-services firm and for programme teams where access control matters. Permissions are enforced on the server before any retrieval, tenants are isolated, and answers are grounded in cited sources. I treat a prompt instruction as never being the access control.",
+  },
+  {
+    q: "Where are you based and how do you work?",
+    a: "I work remotely from Abeokuta, Nigeria (UTC+1) as a contractor, with teams in other countries. I am open to fixed-scope pilots and to ongoing contract work.",
+  },
+  {
+    q: "How do we get started?",
+    a: "Email me a short description of the problem or the idea. I will reply with questions and a view on whether I am the right fit.",
+  },
+];

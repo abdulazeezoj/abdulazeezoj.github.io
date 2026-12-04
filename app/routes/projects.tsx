@@ -2,19 +2,20 @@ import { useState } from "react";
 import { ProjectCard } from "~/components/project-card";
 import { Button } from "~/components/ui/button";
 import { getOrderedProjects } from "~/lib/content.server";
+import { seoMeta } from "~/lib/seo";
 import type { Route } from "./+types/projects";
 
 export function loader() {
   return { projects: getOrderedProjects() };
 }
 
-export const meta: Route.MetaFunction = () => [
-  { title: "Projects — Abdulazeez Jimoh" },
-  {
-    name: "description",
-    content: "Client and product work written up as case studies, plus open-source projects.",
-  },
-];
+export const meta: Route.MetaFunction = () =>
+  seoMeta({
+    title: "Projects — Abdulazeez Jimoh",
+    description:
+      "AI engineering case studies: RAG assistants, access-controlled document search, computer vision and cloud delivery, plus open-source projects.",
+    path: "/projects",
+  });
 
 export default function Projects({ loaderData }: Route.ComponentProps) {
   const { projects } = loaderData;

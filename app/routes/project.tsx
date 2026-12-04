@@ -6,6 +6,7 @@ import { Badge } from "~/components/ui/badge";
 import { GithubIcon } from "~/components/github-icon";
 import { Button } from "~/components/ui/button";
 import { getProject } from "~/lib/content.server";
+import { absoluteUrl, personId, seoMeta } from "~/lib/seo";
 import type { Route } from "./+types/project";
 
 export async function loader({ params }: Route.LoaderArgs) {
@@ -16,12 +17,24 @@ export async function loader({ params }: Route.LoaderArgs) {
 
 export const meta: Route.MetaFunction = ({ loaderData }) =>
   loaderData
-    ? [
-        { title: `${loaderData.meta.title} — Abdulazeez Jimoh` },
-        { name: "description", content: loaderData.meta.summary },
-        { property: "og:title", content: loaderData.meta.title },
-        { property: "og:description", content: loaderData.meta.summary },
-      ]
+    ? seoMeta({
+        title: `${loaderData.meta.title} — Abdulazeez Jimoh`,
+        description: loaderData.meta.summary,
+        path: `/projects/${loaderData.meta.slug}`,
+        type: "article",
+        jsonLd: [
+          {
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: loaderData.meta.title,
+            description: loaderData.meta.summary,
+            url: absoluteUrl(`/projects/${loaderData.meta.slug}`),
+            author: { "@id": personId },
+            ...(loaderData.meta.year && { dateCreated: String(loaderData.meta.year) }),
+            keywords: [...loaderData.meta.tags, ...loaderData.meta.stack].join(", "),
+          },
+        ],
+      })
     : [];
 
 export default function Project({ loaderData }: Route.ComponentProps) {

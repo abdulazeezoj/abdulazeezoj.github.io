@@ -4,8 +4,15 @@ import { PostCard } from "~/components/post-card";
 import { ProblemCard } from "~/components/problem-card";
 import { Button } from "~/components/ui/button";
 import { getPosts, getProjects } from "~/lib/content.server";
+import { personLd, seoMeta, serviceLd, websiteLd } from "~/lib/seo";
 import { contactHref, site } from "~/lib/site";
 import type { Route } from "./+types/home";
+
+const proof = [
+  { value: "5+", label: "years building AI products" },
+  { value: "800+", label: "consultants using a copilot I shipped" },
+  { value: "3", label: "clouds shipped to: AWS, Azure and GCP" },
+];
 
 export function loader() {
   return {
@@ -14,13 +21,15 @@ export function loader() {
   };
 }
 
-export const meta: Route.MetaFunction = () => [{ title: site.title }];
+export const meta: Route.MetaFunction = () =>
+  seoMeta({ title: site.title, description: site.description, path: "/", jsonLd: [websiteLd, personLd, serviceLd] });
 
 export default function Home({ loaderData }: Route.ComponentProps) {
   const { solved, posts } = loaderData;
   return (
     <>
       <section aria-labelledby="intro">
+        <p className="text-brand mb-4 text-sm font-medium">Freelance full-stack AI engineer</p>
         <h1
           id="intro"
           className="font-display text-5xl font-medium tracking-tight text-balance sm:text-6xl"
@@ -46,6 +55,24 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <p className="text-muted-foreground mt-4 flex items-center gap-2 text-sm">
           <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
           Available for remote contract work
+        </p>
+
+        <dl className="mt-12 grid grid-cols-3 gap-6 border-t pt-8">
+          {proof.map((p) => (
+            <div key={p.label}>
+              <dt className="font-display text-4xl font-medium tracking-tight sm:text-5xl">{p.value}</dt>
+              <dd className="text-muted-foreground mt-1 text-sm leading-snug">{p.label}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 text-sm">
+          <Link to="/services" className="text-foreground hover:text-brand font-medium underline underline-offset-4">
+            How I can help
+          </Link>
+          <span className="text-muted-foreground">
+            {" "}
+            — knowledge assistants, AI agents, computer vision and cloud delivery.
+          </span>
         </p>
       </section>
 

@@ -1,6 +1,7 @@
 import { Download } from "lucide-react";
 import { Button } from "~/components/ui/button";
 import { getResume } from "~/lib/content.server";
+import { personLd, seoMeta } from "~/lib/seo";
 import { site } from "~/lib/site";
 import type { Route } from "./+types/about";
 
@@ -8,13 +9,14 @@ export async function loader() {
   return getResume();
 }
 
-export const meta: Route.MetaFunction = () => [
-  { title: "About — Abdulazeez Jimoh" },
-  {
-    name: "description",
-    content: "Experience, skills and education of Abdulazeez Jimoh, full-stack AI engineer.",
-  },
-];
+export const meta: Route.MetaFunction = () =>
+  seoMeta({
+    title: "About and résumé — Abdulazeez Jimoh",
+    description:
+      "Experience, skills and education of Abdulazeez Jimoh, a full-stack AI engineer with 5+ years building RAG systems, agents and computer vision on AWS, Azure and GCP.",
+    path: "/about",
+    jsonLd: [personLd],
+  });
 
 const PDF_PATH = "/Abdulazeez-Jimoh-Resume.pdf";
 

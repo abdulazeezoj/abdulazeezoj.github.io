@@ -21,11 +21,13 @@ export default {
     return [
       "/",
       "/about",
+      "/services",
       "/projects",
       "/blog",
       "/404",
       "/sitemap.xml",
       "/rss.xml",
+      "/llms.txt",
       ...slugs("projects").map((s) => `/projects/${s}`),
       ...slugs("blog").map((s) => `/blog/${s}`),
     ];
