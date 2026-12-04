@@ -5,7 +5,7 @@ year: 2026
 kind: case-study
 tags: [AI, Security]
 stack: [Python, FastAPI, PostgreSQL, pgvector, LangGraph, OpenAI, Redis, AWS, Terraform, GitHub Actions]
-role: AI engineer and DevOps (Omdena)
+role: AI engineer and DevOps (contract via Omdena)
 featured: true
 diagram: pind-access-first
 problem: "Teams across two organisations keep their knowledge in documents and records, and an AI assistant must only ever answer from what each person is allowed to read."
@@ -14,7 +14,7 @@ solution: "A permission-aware assistant that checks access on the server before 
 
 The PIND AI Service is the AI backend for a knowledge portal that Omdena is building for the PIND Foundation. The pilot connects two partner organisations, each with its own working area and private knowledge, and an assistant embedded in both portals. It is a twelve-week pilot and the work is still in progress, so this page describes what the service is designed to do and what already works, not a finished product.
 
-I'm the AI engineer on the project and I also own DevOps: I build the service, and I set up and run how it reaches AWS.
+I'm the AI engineer on the project, working as a contractor through Omdena, and I also own DevOps: I build the service, and I set up and run how it reaches AWS.
 
 ## The problem
 
@@ -52,6 +52,6 @@ FastAPI and Pydantic on Python 3.13, PostgreSQL with `pgvector` for search, Task
 
 ## Status
 
-The knowledge inventory, permission-filtered search, ingestion and cited chat with saved history work end to end, on a shared dev environment. Still to come: OCR for scanned files, project-records access once the platform provides it, the feedback review workflow, and staging and production environments.
+The knowledge inventory, permission-filtered search, ingestion and cited chat with saved history work end to end. Still to come: OCR for scanned files, project-records access once the platform provides it, and the feedback review workflow.
 
 Development uses synthetic data only. The client's code and documents stay private.
