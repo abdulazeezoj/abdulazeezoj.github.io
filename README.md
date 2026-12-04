@@ -1,5 +1,7 @@
 # abdulazeezoj.github.io
 
+[![Deploy](https://github.com/abdulazeezoj/abdulazeezoj.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/abdulazeezoj/abdulazeezoj.github.io/actions/workflows/deploy.yml)
+
 Portfolio and blog of Abdulazeez Jimoh. React Router (framework mode, prerendered to static HTML), Tailwind CSS v4 and shadcn/ui, hosted on GitHub Pages.
 
 ## Develop

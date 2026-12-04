@@ -5,7 +5,7 @@ year: 2026
 kind: case-study
 tags: [AI, Security]
 stack: [Python, FastAPI, PostgreSQL, pgvector, LangGraph, OpenAI, Redis, AWS, Terraform, GitHub Actions]
-role: AI engineer and DevOps (contract via Omdena)
+role: AI engineer (Omdena)
 featured: true
 diagram: pind-access-first
 problem: "Teams across two organisations keep their knowledge in documents and records, and an AI assistant must only ever answer from what each person is allowed to read."
