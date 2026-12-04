@@ -1,12 +1,41 @@
 ---
 title: "Omdena PIND AI Service"
-summary: "My current AI engineering project with Omdena."
+summary: "A permission-aware knowledge assistant for the PIND portal that answers from approved documents and cites its sources. Work in progress with Omdena."
 year: 2026
 kind: case-study
-tags: [AI]
-stack: []
+tags: [AI, Security]
+stack: [Python, FastAPI, PostgreSQL, pgvector, LangGraph, OpenAI, Redis, AWS, Terraform]
 role: AI engineer
 featured: false
 ---
 
-I’m currently working on the PIND AI Service through Omdena.
+The PIND AI Service is the AI backend for a knowledge portal built with Omdena for the PIND Foundation. It is a twelve-week pilot, and the work is still in progress. This page describes what the service is designed to do and what already works, not a finished product.
+
+## The problem
+
+Organisations in the programme keep their knowledge in documents, briefs and project records. People need answers from that material, but not everyone is allowed to see everything. An assistant that retrieves across all of it would leak documents, so access rules have to apply before anything is retrieved.
+
+## What the service does
+
+- **Answers with citations.** The assistant searches before it answers and only cites passages it found in that turn. If the evidence isn't there, it says so instead of guessing or substituting another period.
+- **Enforces access on the server.** Identity, organisation and membership are checked before any retrieval, and the database applies row-level security. A prompt instruction is never the access control. Revoking a share blocks new retrieval straight away, including sources in saved chats.
+- **Keeps documents organised and reviewed.** Folders, uploads, sharing within an organisation, sharing approved versions with a named audience elsewhere, reviewer approval, archiving and an audit view.
+- **Ingests in the background.** A queue-driven pipeline parses documents (PDF, Word, PowerPoint, Excel, CSV, Markdown), chunks them, embeds them and indexes them with their permissions, with retries and clear queued, processing, ready and failed states.
+- **Learns from gaps.** Questions it couldn't answer are logged, without the asker's identity, so knowledge owners can see what is missing.
+- **Controls cost.** Per-user and monthly token limits, a usage report, and routing to a larger model only when needed.
+
+## Design decisions
+
+- **Fail closed.** Anything not yet implemented, such as project-based access, denies access rather than widening it.
+- **Two identities on every request.** The portal's service token and the signed-in user's token must both validate before a business route answers.
+- **A tested contract with the platform.** The portal owns membership and records. The service is built against a written contract and a local stand-in, so both sides can progress independently.
+
+## How it's built
+
+FastAPI and Pydantic on Python 3.13, PostgreSQL with `pgvector` for search, Taskiq on Redis for the ingestion queue, and LangGraph for the chat agent. Terraform provisions the AWS environment (ECS Fargate, S3, Cognito). Unit tests are held to 100% coverage and the CI script also runs integration and end-to-end checks against a temporary Compose stack. A push to `main` releases to the dev environment, and a failed deploy rolls back automatically.
+
+## Status
+
+The knowledge inventory, permission-filtered search, ingestion and cited chat with saved history work end to end. Still to come: OCR for scanned files, project-records access once the platform provides it, and the feedback review workflow.
+
+Development uses synthetic data only. The client's code and documents stay private.
