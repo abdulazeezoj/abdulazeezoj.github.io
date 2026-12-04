@@ -199,9 +199,69 @@ function SanFull() {
   );
 }
 
+/* ---------- PIND AI Service: access is checked before anything is retrieved ---------- */
+
+const PIND_CLAIM =
+  "A question is checked on the server before any search: who is asking, which organisation, and which documents and records they may read. Only those passages are searched, from project records, the user's own organisation's documents and the other organisation's items shared as Public. The assistant answers only with passages found in that turn, with citations, and says so when the evidence is missing.";
+
+function PindCompact() {
+  const p = "pindc";
+  return (
+    <svg viewBox="0 0 340 255" role="img" aria-label={PIND_CLAIM} className={svgClass}>
+      <Defs p={p} />
+      <Box x={0} y={16} w={90} h={52} lines={["Project", "records"]} />
+      <Box x={0} y={101} w={90} h={52} lines={["Own org's", "documents"]} />
+      <Box x={0} y={186} w={90} h={52} dashed lines={["Other org's", "Public only"]} />
+      <Line p={p} d="M90 42 H112" />
+      <Line p={p} d="M90 127 H112" />
+      <Line p={p} d="M90 212 H112" />
+      <Box x={112} y={16} w={110} h={223} brand lines={[["Access check", "bold"], ["before any", "muted"], ["retrieval", "muted"]]} />
+      <Line p={p} d="M222 127 H248" brand />
+      <Box x={248} y={101} w={92} h={52} lines={["Cited", "answer"]} />
+    </svg>
+  );
+}
+
+function PindFull() {
+  const p = "pindf";
+  return (
+    <svg viewBox="0 0 720 300" role="img" aria-label={PIND_CLAIM} className={svgClass}>
+      <Defs p={p} />
+      <Box x={0} y={24} w={130} h={52} lines={["Project records"]} />
+      <Box x={0} y={114} w={130} h={52} lines={["Own organisation's", "documents"]} />
+      <Box x={0} y={204} w={130} h={52} dashed lines={["Other organisation's", "Public (Shared) only"]} />
+
+      <Line p={p} d="M130 50 H160" />
+      <Line p={p} d="M130 140 H160" />
+      <Line p={p} d="M130 230 H160" />
+
+      <Box x={160} y={10} w={170} h={280} brand lines={[]} />
+      <g className="text-brand">
+        <text x={245} y={38} textAnchor="middle" fontSize={13} fontWeight={600} fill="currentColor">Access check</text>
+      </g>
+      <Label x={245} y={56}>on the server, before search</Label>
+      <text textAnchor="middle" fontSize={12} fill="currentColor">
+        <tspan x={245} y={112}>Who is asking</tspan>
+        <tspan x={245} y={132}>Which organisation</tspan>
+        <tspan x={245} y={152}>Folder and document access</tspan>
+        <tspan x={245} y={172}>Revoked share: gone at once</tspan>
+      </text>
+
+      <Line p={p} d="M330 150 H360" brand />
+      <Box x={360} y={95} w={150} h={110} lines={[["Assistant", "bold"], "searches first,", "only permitted passages", ["(read-only)", "muted"]]} />
+
+      <Line p={p} d="M510 150 H525 V80 H540" />
+      <Line p={p} d="M510 150 H525 V220 H540" dashed />
+      <Box x={540} y={40} w={180} h={80} lines={[["Cited answer", "bold"], ["passages found this turn", "muted"]]} />
+      <Box x={540} y={180} w={180} h={80} dashed lines={[["Not enough evidence", "bold"], ["says so, no guessing", "muted"]]} />
+    </svg>
+  );
+}
+
 const diagrams = {
   "f13-isolation": { compact: F13Compact, full: F13Full, caption: F13_CLAIM },
   "sancopilot-flow": { compact: SanCompact, full: SanFull, caption: SAN_CLAIM },
+  "pind-access-first": { compact: PindCompact, full: PindFull, caption: PIND_CLAIM },
 } as const;
 
 export type DiagramName = keyof typeof diagrams;

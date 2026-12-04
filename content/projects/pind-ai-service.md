@@ -5,8 +5,11 @@ year: 2026
 kind: case-study
 tags: [AI, Security]
 stack: [Python, FastAPI, PostgreSQL, pgvector, LangGraph, OpenAI, Redis, AWS, Terraform]
-role: AI engineer
-featured: false
+role: AI engineer (Omdena)
+featured: true
+diagram: pind-access-first
+problem: "Teams across two organisations keep their knowledge in documents and records, and an AI assistant must only ever answer from what each person is allowed to read."
+solution: "A permission-aware assistant that checks access on the server before any search and answers only with cited sources. In progress with Omdena."
 ---
 
 The PIND AI Service is the AI backend for a knowledge portal built with Omdena for the PIND Foundation. It is a twelve-week pilot, and the work is still in progress. This page describes what the service is designed to do and what already works, not a finished product.
