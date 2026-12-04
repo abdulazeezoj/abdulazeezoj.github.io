@@ -12,4 +12,10 @@ export const site = {
   location: { city: "Abeokuta", country: "NG", label: "Abeokuta, Nigeria" },
 } as const;
 
+/** Cal.com booking links. The slugs are the event types in the Cal.com account. */
+export const booking = {
+  intro: { label: "Intro call", minutes: 15, href: "https://cal.com/abdulazeezoj/15min" },
+  discovery: { label: "Project discovery call", minutes: 30, href: "https://cal.com/abdulazeezoj/30min" },
+} as const;
+
 export const contactHref = `mailto:${site.email}?subject=${encodeURIComponent("Project enquiry")}`;

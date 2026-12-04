@@ -60,6 +60,6 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How do we get started?",
-    a: "Email me a short description of the problem or the idea. I will reply with questions and a view on whether I am the right fit.",
+    a: "Book a free 15-minute intro call if you want to meet first and see whether we fit, or a 30-minute project discovery call if you already have a problem in mind. You can also email me a short description of the problem or the idea.",
   },
 ];

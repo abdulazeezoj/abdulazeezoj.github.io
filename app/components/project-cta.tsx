@@ -1,7 +1,7 @@
-import { Mail } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import { Link } from "react-router";
 import { Button } from "~/components/ui/button";
-import { contactHref } from "~/lib/site";
+import { booking, contactHref } from "~/lib/site";
 
 export function ProjectCta({ next }: { next: { slug: string; title: string; summary: string } | null }) {
   return (
@@ -14,10 +14,13 @@ export function ProjectCta({ next }: { next: { slug: string; title: string; summ
       </p>
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
         <Button asChild>
-          <a href={contactHref}>
-            <Mail /> Tell me about your project
+          <a href={booking.discovery.href}>
+            <CalendarDays /> Book a {booking.discovery.minutes}-minute discovery call
           </a>
         </Button>
+        <a href={contactHref} className="text-muted-foreground hover:text-foreground text-sm underline underline-offset-4">
+          or email me
+        </a>
         <span className="text-muted-foreground flex items-center gap-2 text-sm">
           <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
           Available for remote contract work

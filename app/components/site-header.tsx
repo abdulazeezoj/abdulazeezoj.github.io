@@ -11,7 +11,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "~/components/ui/sheet";
-import { contactHref, site } from "~/lib/site";
+import { booking, site } from "~/lib/site";
 import { cn } from "~/lib/utils";
 
 const links = [
@@ -46,13 +46,13 @@ export function SiteHeader() {
           ))}
           <ThemeToggle />
           <Button asChild size="sm" className="ml-2">
-            <a href={contactHref}>Get in touch</a>
+            <a href={booking.intro.href}>Book a call</a>
           </Button>
         </nav>
         <div className="flex items-center gap-1 sm:hidden">
           <ThemeToggle />
           <Button asChild size="sm">
-            <a href={contactHref}>Contact</a>
+            <a href={booking.intro.href}>Book a call</a>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>

@@ -1,11 +1,11 @@
-import { Mail } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import { Link } from "react-router";
 import { PostCard } from "~/components/post-card";
 import { ProblemCard } from "~/components/problem-card";
 import { Button } from "~/components/ui/button";
 import { getPosts, getProjects } from "~/lib/content.server";
 import { personLd, seoMeta, serviceLd, websiteLd } from "~/lib/seo";
-import { contactHref, site } from "~/lib/site";
+import { booking, contactHref, site } from "~/lib/site";
 import type { Route } from "./+types/home";
 
 const proof = [
@@ -44,8 +44,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild>
-            <a href={contactHref}>
-              <Mail /> Tell me about your project
+            <a href={booking.intro.href}>
+              <CalendarDays /> Book a free {booking.intro.minutes}-minute intro
             </a>
           </Button>
           <Button asChild variant="outline">
@@ -55,6 +55,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <p className="text-muted-foreground mt-4 flex items-center gap-2 text-sm">
           <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
           Available for remote contract work
+          <span aria-hidden="true">·</span>
+          <a href={contactHref} className="hover:text-foreground underline underline-offset-4">
+            or email me about your project
+          </a>
         </p>
 
         <dl className="mt-12 grid grid-cols-3 gap-6 border-t pt-8">

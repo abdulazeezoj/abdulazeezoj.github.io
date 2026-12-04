@@ -21,7 +21,7 @@ Full-Stack AI Engineer with 5+ years of experience building AI-powered applicati
 
 ## Professional Experience
 
-### Omdena | Remote, United States ::: 2026 – Present
+### Omdena | Remote, United States ::: Nov 2026 – Present
 
 *AI Engineer and DevOps, Contract*
 
