@@ -26,7 +26,7 @@ export function SiteHeader() {
   return (
     <header className="bg-background/80 print:hidden sticky top-0 z-40 border-b backdrop-blur">
       <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
-        <Link to="/" className="font-display text-xl font-medium tracking-tight">
+        <Link to="/" className="font-display text-lg font-semibold tracking-tight">
           {site.name}
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 sm:flex">

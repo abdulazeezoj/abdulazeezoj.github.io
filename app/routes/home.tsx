@@ -51,7 +51,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   const { solved, posts } = loaderData;
   return (
     <>
-      <section aria-labelledby="intro">
+      <section className="glow" aria-labelledby="intro">
         <p className="text-brand mb-4 text-sm font-medium">
           Freelance full-stack AI engineer
         </p>

@@ -61,14 +61,16 @@ export default function Projects({ loaderData }: Route.ComponentProps) {
 
   return (
     <>
-      <p className="text-brand mb-4 text-sm font-medium">Projects</p>
-      <h1 className="font-display text-5xl font-medium tracking-tight text-balance sm:text-6xl">
-        Selected work
-      </h1>
-      <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed text-pretty">
-        Client and product work is written up as case studies: the problem, what
-        I built and how. Open-source projects link to their code.
-      </p>
+      <div className="glow">
+        <p className="text-brand mb-4 text-sm font-medium">Projects</p>
+        <h1 className="font-display text-5xl font-semibold tracking-tight text-balance sm:text-6xl">
+          Selected work
+        </h1>
+        <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed text-pretty">
+          Client and product work is written up as case studies: the problem,
+          what I built and how. Open-source projects link to their code.
+        </p>
+      </div>
 
       <div
         className="mt-8 flex flex-wrap gap-2"

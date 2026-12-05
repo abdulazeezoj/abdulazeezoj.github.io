@@ -31,7 +31,7 @@ export default function About({ loaderData }: Route.ComponentProps) {
   const { meta, html } = loaderData;
   return (
     <>
-      <section className="print:hidden" aria-labelledby="about-title">
+      <section className="glow print:hidden" aria-labelledby="about-title">
         <p className="text-brand mb-4 text-sm font-medium">About</p>
         <h1
           id="about-title"
