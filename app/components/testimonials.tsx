@@ -15,8 +15,15 @@ export function Testimonials() {
         What colleagues say
       </h2>
       <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-        {testimonials.map((t) => (
-          <li key={t.name}>
+        {testimonials.map((t, i) => (
+          <li
+            key={t.name}
+            className={
+              i === testimonials.length - 1 && testimonials.length % 2 === 1
+                ? "sm:col-span-2"
+                : undefined
+            }
+          >
             <figure className="flex h-full flex-col rounded-2xl border p-5">
               <figcaption className="flex items-center gap-3 border-b pb-4 sm:min-h-[5.5rem]">
                 <span
@@ -35,6 +42,17 @@ export function Testimonials() {
               <blockquote className="mt-4 flex-1 text-sm leading-relaxed">
                 <p>{t.quote}</p>
               </blockquote>
+              <details className="group mt-3 text-sm">
+                <summary className="text-muted-foreground hover:text-foreground w-fit cursor-pointer list-none underline underline-offset-4 marker:hidden [&::-webkit-details-marker]:hidden">
+                  <span className="group-open:hidden">Read full</span>
+                  <span className="hidden group-open:inline">Show less</span>
+                </summary>
+                <div className="mt-3 space-y-3 leading-relaxed">
+                  {t.full.split("\n\n").map((para) => (
+                    <p key={para}>{para}</p>
+                  ))}
+                </div>
+              </details>
             </figure>
           </li>
         ))}
