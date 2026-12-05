@@ -56,7 +56,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Where are you based and how do you work?",
-    a: "I work remotely from Abeokuta, Nigeria (UTC+1) as a contractor, with teams in other countries. I am open to fixed-scope pilots and to ongoing contract work. My availability is limited, so the intro call is the quickest way to find out whether I have room.",
+    a: "I work remotely from Abeokuta, Nigeria (UTC+1) as a contractor, with teams in other countries. My hours overlap with US East Coast mornings and early afternoons, and with Europe and Africa in the morning. I am open to fixed-scope pilots and to ongoing contract work. My availability is limited, so the intro call is the quickest way to find out whether I have room.",
   },
   {
     q: "How do we get started?",

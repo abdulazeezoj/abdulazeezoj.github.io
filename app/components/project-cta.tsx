@@ -10,7 +10,7 @@ export function ProjectCta({
 }) {
   return (
     <aside
-      className="mt-16 from-brand/10 bg-gradient-to-br to-pink-500/10 rounded-2xl border p-6 sm:p-8"
+      className="mt-16 bg-brand/5 rounded-2xl border p-6 sm:p-8"
       aria-labelledby="cta-title"
     >
       <h2

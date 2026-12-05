@@ -129,15 +129,13 @@
   transform: translateX(-50%);
   height: 26rem;
   background:
-    radial-gradient(40% 55% at 25% 30%, color-mix(in oklch, var(--brand) 16%, transparent), transparent 70%),
-    radial-gradient(35% 50% at 75% 20%, color-mix(in oklch, oklch(0.75 0.14 330) 14%, transparent), transparent 70%);
+    radial-gradient(45% 55% at 50% 30%, color-mix(in oklch, var(--brand) 14%, transparent), transparent 70%);
   filter: blur(8px);
   pointer-events: none;
 }
 .dark .glow::before {
   background:
-    radial-gradient(40% 55% at 25% 30%, color-mix(in oklch, var(--brand) 24%, transparent), transparent 70%),
-    radial-gradient(35% 50% at 75% 20%, color-mix(in oklch, oklch(0.6 0.15 330) 18%, transparent), transparent 70%);
+    radial-gradient(45% 55% at 50% 30%, color-mix(in oklch, var(--brand) 22%, transparent), transparent 70%);
 }
 @media print {
   .glow::before {

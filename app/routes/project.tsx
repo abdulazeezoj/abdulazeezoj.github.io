@@ -141,7 +141,7 @@ export default function Project({ loaderData }: Route.ComponentProps) {
       <Screenshot project={meta} variant="full" className="mt-8" />
 
       <div
-        className="prose prose-neutral dark:prose-invert prose-h2:mt-12 prose-h2:text-3xl prose-h2:font-medium prose-p:leading-relaxed mt-10 max-w-none"
+        className="prose prose-sm sm:prose-base prose-neutral dark:prose-invert prose-h2:mt-12 prose-h2:text-3xl prose-h2:font-medium prose-p:leading-relaxed mt-10 max-w-none"
         dangerouslySetInnerHTML={{ __html: html }}
       />
 
