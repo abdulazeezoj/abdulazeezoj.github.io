@@ -14,18 +14,11 @@ export function Testimonials() {
       <h2 id="said" className="text-3xl font-semibold tracking-tight">
         What colleagues say
       </h2>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-        {testimonials.map((t, i) => (
-          <li
-            key={t.name}
-            className={
-              i === testimonials.length - 1 && testimonials.length % 2 === 1
-                ? "sm:col-span-2"
-                : undefined
-            }
-          >
+      <ul className="mt-6 grid gap-4">
+        {testimonials.map((t) => (
+          <li key={t.name}>
             <figure className="flex h-full flex-col rounded-2xl border p-5">
-              <figcaption className="flex items-center gap-3 border-b pb-4 sm:min-h-[5.5rem]">
+              <figcaption className="flex items-center gap-3 border-b pb-4">
                 <span
                   className="bg-brand/10 text-brand flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold"
                   aria-hidden="true"

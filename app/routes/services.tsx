@@ -81,7 +81,7 @@ export default function Services({ loaderData }: Route.ComponentProps) {
                   "sm:col-span-2",
               )}
             >
-              <h2 className="flex items-start gap-3 text-xl leading-snug font-semibold tracking-tight text-balance">
+              <h2 className="flex items-start gap-3 text-xl leading-snug font-semibold tracking-tight">
                 <Icon className="text-brand mt-0.5 size-5 shrink-0" aria-hidden="true" />
                 {s.name}
               </h2>
