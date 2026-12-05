@@ -21,4 +21,11 @@ export const testimonials: Testimonial[] = [
     company: "Intermediate Data Systems",
     location: "South Africa",
   },
+  {
+    quote:
+      "I had the opportunity to work with Abdulazeez through Omdena, and it was a very positive experience. He is a talented and dedicated engineer who is always willing to learn and share his knowledge with others. I especially appreciate his ability to work with people from different backgrounds and contribute to a collaborative environment. He has a genuine interest in using AI to solve real-world problems, and this is reflected in the work he does. I wish him continued success and would be happy to collaborate with him again.",
+    name: "Rasha Salim",
+    role: "Project Lead",
+    company: "Omdena",
+  },
 ];
