@@ -2,9 +2,9 @@ export const site = {
   name: "Abdulazeez Jimoh",
   handle: "abdulazeezoj",
   jobTitle: "Full-stack AI engineer",
-  title: "Abdulazeez Jimoh — Freelance AI Engineer (RAG & AI Agents)",
+  title: "Abdulazeez Jimoh — Freelance Full-Stack AI Engineer",
   description:
-    "Freelance full-stack AI engineer building RAG knowledge assistants, AI agents and computer vision systems, deployed on AWS. Available for remote contract work.",
+    "Freelance full-stack AI engineer. I build AI products end to end: the interface, the API, the AI (RAG assistants, agents, computer vision) and the AWS infrastructure. Open to select remote contract projects.",
   url: "https://abdulazeezoj.github.io",
   email: "abdulazeezojimoh@gmail.com",
   github: "https://github.com/abdulazeezoj",

@@ -7,6 +7,7 @@ tags: [AI]
 stack: [Python, FastAPI, React, TypeScript, PostgreSQL, AWS Bedrock, ECS, Terraform]
 role: Full-stack AI engineer (contract)
 featured: true
+order: 1
 diagram: sancopilot-flow
 problem: "A financial-services firm needed its consultants to get answers from internal documents and draft content."
 solution: "A copilot used by 800+ consultants, with guardrails, evaluation and monitoring, and an Outlook integration."
@@ -20,6 +21,7 @@ Consultants spent a large share of their time searching internal material and re
 
 ## What I built
 
+- **The full product.** I built the React and TypeScript web app as well as the API behind it, so streaming answers, source citations and permissions were designed together instead of handed between teams.
 - **Chat with retrieval.** Claude models served through AWS Bedrock, grounded with Bedrock Knowledge Bases so answers come from the firm's documents rather than the model's memory.
 - **Agentic orchestration.** A ReAct-style loop in the API decides when to search, read or draft, with streaming responses (Server-Sent Events) so answers appear as they are written.
 - **Access control and guardrails.** Fine-grained role-based permissions across documents and features, input and output guardrails around regulated content, and RAG evaluation workflows with production monitoring.

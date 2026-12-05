@@ -22,6 +22,8 @@ const projectSchema = z.object({
   stack: z.array(z.string()).default([]),
   role: z.string().optional(),
   featured: z.boolean().default(false),
+  /** order on the home page among featured projects (lowest first); unset sorts last */
+  order: z.number().int().optional(),
   /** screenshot in /public, e.g. "/screenshots/retrorehab.png"; featured projects show a placeholder until set */
   image: z.string().startsWith("/").optional(),
   imageAlt: z.string().optional(),

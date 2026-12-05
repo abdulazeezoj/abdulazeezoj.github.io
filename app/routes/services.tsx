@@ -17,9 +17,9 @@ export function loader() {
 
 export const meta: Route.MetaFunction = () =>
   seoMeta({
-    title: "AI Engineering Services — Abdulazeez Jimoh",
+    title: "AI Product Engineering Services — Abdulazeez Jimoh",
     description:
-      "Hire a freelance AI engineer: RAG knowledge assistants with access control, AI agents, computer vision, and AWS delivery with Terraform and CI/CD. Remote contract work.",
+      "Hire a freelance full-stack AI engineer to build your AI product end to end: interface, API, RAG assistants, agents, computer vision, and AWS delivery with Terraform and CI/CD.",
     path: "/services",
     jsonLd: [serviceLd, personLd, faqLd],
   });
@@ -31,8 +31,13 @@ export default function Services({ loaderData }: Route.ComponentProps) {
         AI engineering services
       </h1>
       <p className="text-muted-foreground mt-3 max-w-xl text-lg leading-relaxed">
-        I build AI products that work in production, from the first conversation to live on AWS. Remote contract work,
-        from a fixed-scope pilot to ongoing engineering.
+        I build AI products that work in production, from the first conversation to live on AWS, and I build the whole
+        product: interface, API, AI and infrastructure. Remote contract work, from a fixed-scope pilot to ongoing
+        engineering.
+      </p>
+      <p className="text-muted-foreground mt-3 max-w-xl leading-relaxed">
+        I have been building machine-learning systems since 2021, before the LLM boom, so I know where a model earns
+        its place and where plain rules are safer.
       </p>
 
       <ul className="divide-border mt-10 divide-y">

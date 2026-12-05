@@ -9,7 +9,7 @@ github: "github.com/abdulazeezoj"
 
 ## Professional Summary
 
-Full-Stack AI Engineer with 5+ years of experience building AI-powered applications, data and document intelligence platforms, computer vision systems, and cloud-deployed services across financial services, health technology, agriculture, and enterprise SaaS. Experienced with Python, FastAPI, TypeScript, Next.js, RAG and agent workflows, multi-tenant systems, and production infrastructure on AWS, Azure, and GCP.
+Full-Stack AI Engineer with 5+ years of experience building AI-powered products end to end, from interface and API to cloud infrastructure, since before the LLM boom: applications, data and document intelligence platforms, computer vision systems, and cloud-deployed services across financial services, health technology, agriculture, and enterprise SaaS. Experienced with Python, FastAPI, TypeScript, Next.js, RAG and agent workflows, multi-tenant systems, and production infrastructure on AWS, Azure, and GCP.
 
 ## Core Skills
 

@@ -6,6 +6,7 @@ tags: [AI, Computer vision, Health]
 stack: [MediaPipe, AWS EC2, Application Load Balancer]
 role: AI engineer (Omdena)
 featured: true
+order: 2
 image: /screenshots/retrorehab.webp
 imageAlt: "RetroRehab's Kangaroo game: the player's webcam image with a kangaroo that follows their movement, a star to collect, and a timer and star score at the top"
 problem: "Tracking rehabilitation movement meant wearable sensors."
@@ -23,7 +24,7 @@ Rehabilitation depends on patients repeating exercises correctly and consistentl
 
 - **Body tracking from a normal camera.** Real-time pose tracking with MediaPipe replaces the wearable sensors entirely.
 - **Low latency.** The tracking-to-game loop runs in under 100 ms, which is what makes movement-controlled games feel responsive rather than laggy.
-- **Games as the interface.** The tracked movement drives the game, so the exercise is the play.
+- **Games as the interface.** I built the browser front end as well as the tracking, so the tracked movement drives the game and the exercise is the play.
 - **Deployment.** Hosted on AWS EC2 behind an Application Load Balancer.
 
 ## Results

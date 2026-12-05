@@ -9,6 +9,13 @@ export type Service = {
 
 export const services: Service[] = [
   {
+    id: "ai-products",
+    name: "AI products, end to end",
+    description:
+      "The whole product, not just the model: the React and TypeScript interface, the FastAPI back end, the AI, and the AWS infrastructure and pipelines that run it, including the APIs behind mobile apps. One engineer from first prototype to live in production.",
+    examples: ["sancopilot", "retrorehab", "vegemi"],
+  },
+  {
     id: "knowledge-assistants",
     name: "Knowledge assistants (RAG) with access control",
     description:
@@ -36,19 +43,12 @@ export const services: Service[] = [
       "Production infrastructure as code on AWS with Terraform, container deployments on ECS, and CI/CD in GitHub Actions with tests, database migrations, health checks and automatic rollback.",
     examples: ["pind-ai-service", "sancopilot"],
   },
-  {
-    id: "web-mobile-backends",
-    name: "Web and mobile backends",
-    description:
-      "FastAPI and Next.js applications and APIs, from a first prototype to a live product used on iOS, Android and the web.",
-    examples: ["vegemi", "monovella"],
-  },
 ];
 
 export const faqs: { q: string; a: string }[] = [
   {
     q: "What kinds of projects do you take on?",
-    a: "AI products that need to work in production: knowledge assistants over private documents, agents that call tools, computer vision, and the cloud infrastructure and pipelines to run them. I can take a project from the first conversation to live in production, or join a team for part of it.",
+    a: "AI products that need to work in production, built end to end: the interface, the API, the AI and the infrastructure. That includes knowledge assistants over private documents, agents that call tools, and computer vision. I can take a project from the first conversation to live in production, or join a team for part of it.",
   },
   {
     q: "Can you work with sensitive or regulated data?",
@@ -56,7 +56,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Where are you based and how do you work?",
-    a: "I work remotely from Abeokuta, Nigeria (UTC+1) as a contractor, with teams in other countries. I am open to fixed-scope pilots and to ongoing contract work.",
+    a: "I work remotely from Abeokuta, Nigeria (UTC+1) as a contractor, with teams in other countries. I am open to fixed-scope pilots and to ongoing contract work. My availability is limited, so the intro call is the quickest way to find out whether I have room.",
   },
   {
     q: "How do we get started?",

@@ -23,7 +23,7 @@ export function ProjectCta({ next }: { next: { slug: string; title: string; summ
         </a>
         <span className="text-muted-foreground flex items-center gap-2 text-sm">
           <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
-          Available for remote contract work
+          Limited availability for new projects
         </span>
       </div>
       {next && (

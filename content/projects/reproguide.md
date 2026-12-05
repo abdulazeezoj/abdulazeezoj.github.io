@@ -7,6 +7,7 @@ tags: [AI, "Web & mobile"]
 stack: [Python, FastAPI, LangChain, Qdrant, React, Vite, PostgreSQL, Docker, GCP]
 role: AI engineer (Omdena)
 featured: true
+order: 5
 image: /screenshots/reproguide.webp
 imageAlt: "The ReproGuide chat screen: past chats on the left, and in the main panel an answer with numbered source documents listed under it, followed by a new question about the causes of abortion in pigs"
 problem: "Pig farmers needed answers that were buried in more than 500 pages of manuals."
