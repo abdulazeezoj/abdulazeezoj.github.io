@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { PostCard } from "~/components/post-card";
 import { ProjectCta } from "~/components/project-cta";
 import { serviceIcons } from "~/components/service-icons";
+import { Testimonials } from "~/components/testimonials";
 import { Button } from "~/components/ui/button";
 import { WorkTile } from "~/components/work-tile";
 import { getPosts, getProjects } from "~/lib/content.server";
@@ -145,6 +146,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           ))}
         </ul>
       </section>
+
+      <Testimonials />
 
       <section className="mt-20" aria-labelledby="help">
         <div className="flex items-baseline justify-between">
