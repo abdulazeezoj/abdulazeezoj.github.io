@@ -14,8 +14,8 @@ export const site = {
 
 /** Cal.com booking links. The slugs are the event types in the Cal.com account. */
 export const booking = {
-  intro: { label: "Intro call", minutes: 15, href: "https://cal.com/abdulazeezoj/15min" },
-  discovery: { label: "Project discovery call", minutes: 30, href: "https://cal.com/abdulazeezoj/30min" },
+  intro: { label: "Intro call", minutes: 15, href: "https://cal.com/abdulazeezoj/intro-call" },
+  discovery: { label: "Project discovery call", minutes: 30, href: "https://cal.com/abdulazeezoj/project-discovery-call" },
 } as const;
 
 export const contactHref = `mailto:${site.email}?subject=${encodeURIComponent("Project enquiry")}`;
