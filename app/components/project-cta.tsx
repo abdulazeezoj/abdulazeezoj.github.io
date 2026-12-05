@@ -5,7 +5,7 @@ import { booking, contactHref } from "~/lib/site";
 
 export function ProjectCta({ next }: { next: { slug: string; title: string; summary: string } | null }) {
   return (
-    <aside className="mt-16 rounded-xl border p-6 sm:p-8" aria-labelledby="cta-title">
+    <aside className="mt-16 bg-muted/40 rounded-xl border p-6 sm:p-8" aria-labelledby="cta-title">
       <h2 id="cta-title" className="font-display text-2xl font-medium tracking-tight">
         Have a similar problem?
       </h2>

@@ -6,6 +6,10 @@ kind: case-study
 tags: [AI]
 stack: [Python, FastAPI, React, TypeScript, PostgreSQL, AWS Bedrock, ECS, Terraform]
 role: Full-stack AI engineer (contract)
+results:
+  - { value: "800+", label: "financial consultants using it" }
+  - { value: "75%", label: "less research time" }
+  - { value: "~30%", label: "lower operating costs" }
 featured: true
 order: 1
 diagram: sancopilot-flow

@@ -6,6 +6,9 @@ kind: case-study
 tags: [AI, "Web & mobile"]
 stack: [Python, FastAPI, LangChain, Qdrant, React, Vite, PostgreSQL, Docker, GCP]
 role: AI engineer (Omdena)
+results:
+  - { value: "~500", label: "pages of USDA manuals searched" }
+  - { value: "~90%", label: "retrieval accuracy in evaluation" }
 featured: true
 order: 5
 image: /screenshots/reproguide.webp

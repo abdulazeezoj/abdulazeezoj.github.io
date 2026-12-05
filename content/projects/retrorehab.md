@@ -5,6 +5,9 @@ kind: case-study
 tags: [AI, Computer vision, Health]
 stack: [MediaPipe, AWS EC2, Application Load Balancer]
 role: AI engineer (Omdena)
+results:
+  - { value: "<100 ms", label: "latency (reported)" }
+  - { value: "60%", label: "better patient adherence (reported)" }
 featured: true
 order: 2
 image: /screenshots/retrorehab.webp

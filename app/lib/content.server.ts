@@ -34,6 +34,8 @@ const projectSchema = z.object({
   /** shown on the home page under "Problems I've solved" (featured projects only) */
   problem: z.string().optional(),
   solution: z.string().optional(),
+  /** headline numbers shown as a strip on the case-study page; only figures the write-up itself supports */
+  results: z.array(z.object({ value: z.string(), label: z.string() })).max(4).default([]),
   repo: z.url().optional(),
   demo: z.url().optional(),
   draft: z.boolean().default(false),
