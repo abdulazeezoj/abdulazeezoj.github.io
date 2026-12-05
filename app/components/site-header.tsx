@@ -11,10 +11,11 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "~/components/ui/sheet";
-import { contactHref, site } from "~/lib/site";
+import { booking, site } from "~/lib/site";
 import { cn } from "~/lib/utils";
 
 const links = [
+  { to: "/services", label: "Services" },
   { to: "/projects", label: "Projects" },
   { to: "/blog", label: "Blog" },
   { to: "/about", label: "About" },
@@ -25,8 +26,16 @@ export function SiteHeader() {
   return (
     <header className="bg-background/80 print:hidden sticky top-0 z-40 border-b backdrop-blur">
       <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
-        <Link to="/" className="font-display text-xl font-medium tracking-tight">
-          {site.name}
+        <Link
+          to="/"
+          aria-label={site.name}
+          className="font-display shrink-0 text-base leading-[1.05] font-semibold tracking-tight"
+        >
+          {site.name.split(" ").map((word) => (
+            <span key={word} className="block">
+              {word}
+            </span>
+          ))}
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 sm:flex">
           {links.map((l) => (
@@ -45,13 +54,13 @@ export function SiteHeader() {
           ))}
           <ThemeToggle />
           <Button asChild size="sm" className="ml-2">
-            <a href={contactHref}>Get in touch</a>
+            <a href={booking.intro.href}>Book a call</a>
           </Button>
         </nav>
         <div className="flex items-center gap-1 sm:hidden">
           <ThemeToggle />
           <Button asChild size="sm">
-            <a href={contactHref}>Contact</a>
+            <a href={booking.intro.href}>Book a call</a>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>

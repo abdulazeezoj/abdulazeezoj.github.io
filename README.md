@@ -28,6 +28,7 @@ tags: [AI, Web]
 stack: [Python, React]
 role: Author
 featured: true          # show under "Problems I've solved" on the home page
+order: 1                # optional: position among featured projects (lowest first)
 problem: "One sentence: what the client needed."     # used when featured
 solution: "One sentence: what you built."            # used when featured
 repo: https://github.com/you/repo   # optional

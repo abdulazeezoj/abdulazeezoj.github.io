@@ -3,6 +3,7 @@ import { data, Link } from "react-router";
 import { Badge } from "~/components/ui/badge";
 import { getPost } from "~/lib/content.server";
 import { formatDate } from "~/lib/format";
+import { absoluteUrl, personId, seoMeta } from "~/lib/seo";
 import type { Route } from "./+types/post";
 
 export async function loader({ params }: Route.LoaderArgs) {
@@ -14,11 +15,24 @@ export async function loader({ params }: Route.LoaderArgs) {
 export const meta: Route.MetaFunction = ({ loaderData }) =>
   loaderData
     ? [
-        { title: `${loaderData.meta.title} — Abdulazeez Jimoh` },
-        { name: "description", content: loaderData.meta.summary },
-        { property: "og:type", content: "article" },
-        { property: "og:title", content: loaderData.meta.title },
-        { property: "og:description", content: loaderData.meta.summary },
+        ...seoMeta({
+          title: `${loaderData.meta.title} — Abdulazeez Jimoh`,
+          description: loaderData.meta.summary,
+          path: `/blog/${loaderData.meta.slug}`,
+          type: "article",
+          jsonLd: [
+            {
+              "@context": "https://schema.org",
+              "@type": "BlogPosting",
+              headline: loaderData.meta.title,
+              description: loaderData.meta.summary,
+              datePublished: loaderData.meta.date,
+              author: { "@id": personId },
+              mainEntityOfPage: absoluteUrl(`/blog/${loaderData.meta.slug}`),
+              keywords: loaderData.meta.tags.join(", "),
+            },
+          ],
+        }),
         { property: "article:published_time", content: loaderData.meta.date },
       ]
     : [];
@@ -33,7 +47,7 @@ export default function Post({ loaderData }: Route.ComponentProps) {
       >
         <ArrowLeft className="size-4" /> All posts
       </Link>
-      <h1 className="font-display mt-6 text-4xl font-medium tracking-tight text-balance sm:text-5xl">
+      <h1 className="font-display mt-6 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
         {meta.title}
       </h1>
       <div className="text-muted-foreground mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">

@@ -22,6 +22,8 @@ const projectSchema = z.object({
   stack: z.array(z.string()).default([]),
   role: z.string().optional(),
   featured: z.boolean().default(false),
+  /** order on the home page among featured projects (lowest first); unset sorts last */
+  order: z.number().int().optional(),
   /** screenshot in /public, e.g. "/screenshots/retrorehab.png"; featured projects show a placeholder until set */
   image: z.string().startsWith("/").optional(),
   imageAlt: z.string().optional(),
@@ -32,6 +34,8 @@ const projectSchema = z.object({
   /** shown on the home page under "Problems I've solved" (featured projects only) */
   problem: z.string().optional(),
   solution: z.string().optional(),
+  /** headline numbers shown as a strip on the case-study page; only figures the write-up itself supports */
+  results: z.array(z.object({ value: z.string(), label: z.string() })).max(4).default([]),
   repo: z.url().optional(),
   demo: z.url().optional(),
   draft: z.boolean().default(false),
