@@ -12,7 +12,7 @@ import { services } from "~/lib/services";
 import { booking, contactHref, site } from "~/lib/site";
 import type { Route } from "./+types/home";
 
-const pipeline = ["Interface", "API", "AI", "AWS"];
+const pipeline = ["Interface", "API", "AI", "Cloud"];
 
 const proof = [
   { value: "5+", label: "years building AI products" },
@@ -62,10 +62,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         </p>
         <h1
           id="intro"
-          className="font-display mx-auto mt-6 max-w-3xl text-5xl font-semibold tracking-tight text-balance sm:text-6xl"
+          className="font-display mx-auto mt-6 max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
         >
-          Got an <span className="text-gradient">AI product</span> to build, or
-          a problem to solve?
+          Got an <span className="text-brand">AI product</span> to build, or a
+          problem to solve?
         </h1>
         <p className="text-muted-foreground mx-auto mt-6 max-w-lg text-lg leading-relaxed text-pretty">
           I design, build and launch the whole product, from the interface to
@@ -94,7 +94,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <div
           className="bg-background/70 mx-auto mt-12 flex max-w-md items-center justify-center gap-2 rounded-2xl border p-3 text-sm font-medium shadow-sm backdrop-blur sm:gap-3"
           role="img"
-          aria-label="One engineer across the interface, the API, the AI and AWS"
+          aria-label="One engineer across the interface, the API, the AI and the cloud"
         >
           {pipeline.map((step, i) => (
             <Fragment key={step}>
@@ -115,7 +115,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       <dl className="bg-muted/30 mt-14 grid divide-y rounded-2xl border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {proof.map((p) => (
           <div key={p.label} className="px-6 py-5 text-center">
-            <dt className="text-gradient font-display text-4xl font-semibold tracking-tight">
+            <dt className="text-brand font-display text-3xl font-semibold tracking-tight tabular-nums">
               {p.value}
             </dt>
             <dd className="text-muted-foreground mt-1 text-sm leading-snug">

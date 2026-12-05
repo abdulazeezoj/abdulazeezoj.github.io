@@ -35,7 +35,7 @@ export default function About({ loaderData }: Route.ComponentProps) {
         <p className="text-brand mb-4 text-sm font-medium">About</p>
         <h1
           id="about-title"
-          className="font-display text-5xl font-medium tracking-tight text-balance sm:text-6xl"
+          className="font-display text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
         >
           {meta.name}
         </h1>

@@ -63,7 +63,7 @@ export default function Projects({ loaderData }: Route.ComponentProps) {
     <>
       <div className="glow">
         <p className="text-brand mb-4 text-sm font-medium">Projects</p>
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-balance sm:text-6xl">
+        <h1 className="font-display text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
           Selected work
         </h1>
         <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed text-pretty">

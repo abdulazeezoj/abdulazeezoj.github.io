@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import type { PostMeta } from "~/lib/content.server";
 import { formatDate } from "~/lib/format";
 
-export function PostCard({ post }: { post: PostMeta }) {
+export function PostCard({ post, as: Heading = "h3" }: { post: PostMeta; as?: "h2" | "h3" }) {
   return (
     <div>
       <Link
@@ -14,7 +14,7 @@ export function PostCard({ post }: { post: PostMeta }) {
           {" · "}
           {post.readingMinutes} min read
         </div>
-        <h3 className="group-hover:text-brand mt-1 font-medium tracking-tight">{post.title}</h3>
+        <Heading className="group-hover:text-brand mt-1 font-medium tracking-tight">{post.title}</Heading>
         <p className="text-muted-foreground mt-1 text-sm leading-relaxed">{post.summary}</p>
       </Link>
     </div>

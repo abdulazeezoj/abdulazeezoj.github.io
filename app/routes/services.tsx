@@ -52,7 +52,7 @@ export default function Services({ loaderData }: Route.ComponentProps) {
     <article>
       <header className="glow">
         <p className="text-brand mb-4 text-sm font-medium">Services</p>
-        <h1 className="font-display text-5xl font-medium tracking-tight text-balance sm:text-6xl">
+        <h1 className="font-display text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
           AI products, built end to end
         </h1>
         <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed text-pretty">
@@ -81,10 +81,8 @@ export default function Services({ loaderData }: Route.ComponentProps) {
                   "sm:col-span-2",
               )}
             >
-              <span className="bg-brand/10 text-brand flex size-10 items-center justify-center rounded-xl">
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
-              <h2 className="mt-4 text-xl leading-snug font-semibold tracking-tight text-balance">
+              <h2 className="flex items-start gap-3 text-xl leading-snug font-semibold tracking-tight text-balance">
+                <Icon className="text-brand mt-0.5 size-5 shrink-0" aria-hidden="true" />
                 {s.name}
               </h2>
               <p className="text-muted-foreground mt-2 leading-relaxed">

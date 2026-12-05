@@ -30,8 +30,12 @@ export const meta: Route.MetaFunction = ({ loaderData }) =>
             description: loaderData.meta.summary,
             url: absoluteUrl(`/projects/${loaderData.meta.slug}`),
             author: { "@id": personId },
-            ...(loaderData.meta.year && { dateCreated: String(loaderData.meta.year) }),
-            keywords: [...loaderData.meta.tags, ...loaderData.meta.stack].join(", "),
+            ...(loaderData.meta.year && {
+              dateCreated: String(loaderData.meta.year),
+            }),
+            keywords: [...loaderData.meta.tags, ...loaderData.meta.stack].join(
+              ", ",
+            ),
           },
         ],
       })
@@ -50,10 +54,12 @@ export default function Project({ loaderData }: Route.ComponentProps) {
       <p className="text-brand mt-8 text-sm font-medium">
         {meta.kind === "public" ? "Open-source project" : "Case study"}
       </p>
-      <h1 className="font-display mt-2 text-5xl font-medium tracking-tight text-balance sm:text-6xl">
+      <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
         {meta.title}
       </h1>
-      <p className="text-muted-foreground mt-4 max-w-2xl text-lg leading-relaxed text-pretty">{meta.summary}</p>
+      <p className="text-muted-foreground mt-4 max-w-2xl text-lg leading-relaxed text-pretty">
+        {meta.summary}
+      </p>
 
       {(meta.repo || meta.demo) && (
         <div className="mt-6 flex flex-wrap gap-3">
@@ -78,8 +84,12 @@ export default function Project({ loaderData }: Route.ComponentProps) {
         <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-6 border-y py-6">
           {meta.results.map((r) => (
             <div key={r.label} className="border-brand/60 border-l-2 pl-4">
-              <dt className="font-display text-4xl font-medium tracking-tight">{r.value}</dt>
-              <dd className="text-muted-foreground mt-0.5 text-sm">{r.label}</dd>
+              <dt className="font-display text-3xl font-semibold tracking-tight tabular-nums">
+                {r.value}
+              </dt>
+              <dd className="text-muted-foreground mt-0.5 text-sm">
+                {r.label}
+              </dd>
             </div>
           ))}
         </dl>
@@ -88,23 +98,35 @@ export default function Project({ loaderData }: Route.ComponentProps) {
       <dl className="bg-muted/30 mt-8 grid gap-x-8 gap-y-4 rounded-xl border p-5 text-sm sm:grid-cols-3">
         {meta.role && (
           <div>
-            <dt className="text-muted-foreground text-xs font-medium tracking-wide uppercase">Role</dt>
+            <dt className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+              Role
+            </dt>
             <dd className="mt-1">{meta.role}</dd>
           </div>
         )}
         {meta.year && (
           <div>
-            <dt className="text-muted-foreground text-xs font-medium tracking-wide uppercase">Year</dt>
+            <dt className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+              Year
+            </dt>
             <dd className="mt-1">{meta.year}</dd>
           </div>
         )}
         <div>
-          <dt className="text-muted-foreground text-xs font-medium tracking-wide uppercase">Code</dt>
-          <dd className="mt-1">{meta.kind === "public" ? "Open source" : "Private, case study only"}</dd>
+          <dt className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+            Code
+          </dt>
+          <dd className="mt-1">
+            {meta.kind === "public"
+              ? "Open source"
+              : "Private, case study only"}
+          </dd>
         </div>
         {meta.stack.length > 0 && (
           <div className="sm:col-span-3">
-            <dt className="text-muted-foreground text-xs font-medium tracking-wide uppercase">Stack</dt>
+            <dt className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+              Stack
+            </dt>
             <dd className="mt-2 flex flex-wrap gap-1.5">
               {meta.stack.map((s) => (
                 <Badge key={s} variant="secondary">

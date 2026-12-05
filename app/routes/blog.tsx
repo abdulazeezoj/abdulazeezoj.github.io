@@ -26,7 +26,7 @@ export default function Blog({ loaderData }: Route.ComponentProps) {
       </p>
       <div className="divide-border mt-8 divide-y">
         {loaderData.posts.map((p) => (
-          <PostCard key={p.slug} post={p} />
+          <PostCard key={p.slug} post={p} as="h2" />
         ))}
       </div>
     </>
