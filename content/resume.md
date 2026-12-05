@@ -56,6 +56,6 @@ Full-Stack AI Engineer with 5+ years of experience building AI-powered products 
 
 ## Education
 
-### Ahmadu Bello University, Zaria, Nigeria ::: Sep 2022 – Oct 2026
+### Ahmadu Bello University, Zaria, Nigeria ::: Sep 2022 – Present
 
 *B.Sc. Computer Science*
