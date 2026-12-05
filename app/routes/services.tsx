@@ -1,14 +1,5 @@
-import {
-  ArrowUpRight,
-  Bot,
-  CalendarDays,
-  ChevronDown,
-  Cloud,
-  Layers,
-  ScanEye,
-  SearchCheck,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowUpRight, CalendarDays, ChevronDown, Layers } from "lucide-react";
+import { serviceIcons } from "~/components/service-icons";
 import { Link } from "react-router";
 import { ProjectCta } from "~/components/project-cta";
 import { Button } from "~/components/ui/button";
@@ -39,14 +30,6 @@ export const meta: Route.MetaFunction = () =>
     path: "/services",
     jsonLd: [serviceLd, personLd, faqLd],
   });
-
-const icons: Record<string, LucideIcon> = {
-  "ai-products": Layers,
-  "knowledge-assistants": SearchCheck,
-  "ai-agents": Bot,
-  "computer-vision": ScanEye,
-  "cloud-delivery": Cloud,
-};
 
 const steps = [
   {
@@ -87,7 +70,7 @@ export default function Services({ loaderData }: Route.ComponentProps) {
 
       <ul className="mt-14 grid gap-4 sm:grid-cols-2">
         {loaderData.services.map((s, i) => {
-          const Icon = icons[s.id] ?? Layers;
+          const Icon = serviceIcons[s.id] ?? Layers;
           return (
             <li
               key={s.id}

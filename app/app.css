@@ -120,7 +120,10 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -7rem -6rem auto -6rem;
+  top: -7rem;
+  left: 50%;
+  width: min(100vw, 64rem);
+  transform: translateX(-50%);
   height: 26rem;
   background:
     radial-gradient(40% 55% at 25% 30%, color-mix(in oklch, var(--brand) 16%, transparent), transparent 70%),
@@ -137,6 +140,18 @@
   .glow::before {
     display: none;
   }
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--brand), oklch(0.62 0.21 330));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dots {
+  background-image: radial-gradient(color-mix(in oklch, var(--foreground) 14%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(70% 70% at 50% 30%, #000, transparent);
 }
 
 /* Markdown content (rendered at build time) */
