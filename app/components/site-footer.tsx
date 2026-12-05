@@ -1,4 +1,4 @@
-import { site } from "~/lib/site";
+import { booking, site } from "~/lib/site";
 
 export function SiteFooter() {
   return (
@@ -7,7 +7,12 @@ export function SiteFooter() {
         <p>
           © {new Date().getFullYear()} {site.name}
         </p>
-        <ul className="flex gap-4">
+        <ul className="flex flex-wrap gap-x-4 gap-y-2">
+          <li>
+            <a className="hover:text-foreground" href={booking.intro.href}>
+              Book a call
+            </a>
+          </li>
           <li>
             <a className="hover:text-foreground" href={site.github}>
               GitHub

@@ -1,5 +1,6 @@
 import { CalendarDays } from "lucide-react";
 import { Link } from "react-router";
+import { ProjectCta } from "~/components/project-cta";
 import { PostCard } from "~/components/post-card";
 import { ProblemCard } from "~/components/problem-card";
 import { Button } from "~/components/ui/button";
@@ -8,9 +9,24 @@ import { personLd, seoMeta, serviceLd, websiteLd } from "~/lib/seo";
 import { booking, contactHref, site } from "~/lib/site";
 import type { Route } from "./+types/home";
 
+const focus = [
+  "RAG assistants",
+  "AI agents",
+  "Computer vision",
+  "Full-stack web apps",
+  "AWS and Terraform",
+];
+
 const proof = [
-  { value: "5+", label: "years building AI products, since before the LLM boom" },
-  { value: "800+", label: "consultants using SanCopilot, built by me from UI to infrastructure" },
+  {
+    value: "5+",
+    label: "years building AI products, since before the LLM boom",
+  },
+  {
+    value: "800+",
+    label:
+      "consultants using SanCopilot, built by me from UI to infrastructure",
+  },
   { value: "75%", label: "less research time for those consultants" },
 ];
 
@@ -24,14 +40,21 @@ export function loader() {
 }
 
 export const meta: Route.MetaFunction = () =>
-  seoMeta({ title: site.title, description: site.description, path: "/", jsonLd: [websiteLd, personLd, serviceLd] });
+  seoMeta({
+    title: site.title,
+    description: site.description,
+    path: "/",
+    jsonLd: [websiteLd, personLd, serviceLd],
+  });
 
 export default function Home({ loaderData }: Route.ComponentProps) {
   const { solved, posts } = loaderData;
   return (
     <>
       <section aria-labelledby="intro">
-        <p className="text-brand mb-4 text-sm font-medium">Freelance full-stack AI engineer</p>
+        <p className="text-brand mb-4 text-sm font-medium">
+          Freelance full-stack AI engineer
+        </p>
         <h1
           id="intro"
           className="font-display text-5xl font-medium tracking-tight text-balance sm:text-6xl"
@@ -44,6 +67,16 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           machine-learning systems since before the LLM boom, so I know where AI
           earns its place and where plain rules are safer.
         </p>
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label="What I build">
+          {focus.map((f) => (
+            <li
+              key={f}
+              className="text-muted-foreground rounded-full border px-3 py-1 text-sm"
+            >
+              {f}
+            </li>
+          ))}
+        </ul>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild>
             <a href={booking.intro.href}>
@@ -55,43 +88,63 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           </Button>
         </div>
         <p className="text-muted-foreground mt-4 flex items-center gap-2 text-sm">
-          <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
+          <span
+            className="size-2 rounded-full bg-emerald-500"
+            aria-hidden="true"
+          />
           Limited availability for new projects
           <span aria-hidden="true">·</span>
-          <a href={contactHref} className="hover:text-foreground underline underline-offset-4">
+          <a
+            href={contactHref}
+            className="hover:text-foreground underline underline-offset-4"
+          >
             or email me about your project
           </a>
         </p>
 
-        <dl className="mt-12 grid grid-cols-3 gap-6 border-t pt-8">
+        <dl className="mt-12 grid gap-6 border-t pt-8 sm:grid-cols-3">
           {proof.map((p) => (
-            <div key={p.label}>
-              <dt className="font-display text-4xl font-medium tracking-tight sm:text-5xl">{p.value}</dt>
-              <dd className="text-muted-foreground mt-1 text-sm leading-snug">{p.label}</dd>
+            <div key={p.label} className="border-brand/60 border-l-2 pl-4">
+              <dt className="font-display text-4xl font-medium tracking-tight sm:text-5xl">
+                {p.value}
+              </dt>
+              <dd className="text-muted-foreground mt-1 text-sm leading-snug">
+                {p.label}
+              </dd>
             </div>
           ))}
         </dl>
         <p className="mt-6 text-sm">
-          <Link to="/services" className="text-foreground hover:text-brand font-medium underline underline-offset-4">
+          <Link
+            to="/services"
+            className="text-foreground hover:text-brand font-medium underline underline-offset-4"
+          >
             How I can help
           </Link>
           <span className="text-muted-foreground">
             {" "}
-            — whole AI products, knowledge assistants, agents, computer vision and cloud delivery.
+            — whole AI products, knowledge assistants, agents, computer vision
+            and cloud delivery.
           </span>
         </p>
       </section>
 
       <section className="mt-24" aria-labelledby="solved">
         <div className="flex items-baseline justify-between">
-          <h2 id="solved" className="font-display text-3xl font-medium tracking-tight">
-            Problems I've solved
+          <h2
+            id="solved"
+            className="font-display text-3xl font-medium tracking-tight"
+          >
+            Selected work
           </h2>
-          <Link to="/projects" className="text-muted-foreground hover:text-foreground text-sm">
+          <Link
+            to="/projects"
+            className="text-muted-foreground hover:text-foreground text-sm"
+          >
             All projects
           </Link>
         </div>
-        <ul className="divide-border mt-6 divide-y">
+        <ul className="mt-6 space-y-5">
           {solved.map((p) => (
             <ProblemCard key={p.slug} project={p} />
           ))}
@@ -101,10 +154,16 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       {posts.length > 0 && (
         <section className="mt-24" aria-labelledby="writing">
           <div className="flex items-baseline justify-between">
-            <h2 id="writing" className="font-display text-3xl font-medium tracking-tight">
+            <h2
+              id="writing"
+              className="font-display text-3xl font-medium tracking-tight"
+            >
               Writing
             </h2>
-            <Link to="/blog" className="text-muted-foreground hover:text-foreground text-sm">
+            <Link
+              to="/blog"
+              className="text-muted-foreground hover:text-foreground text-sm"
+            >
               All posts
             </Link>
           </div>
@@ -115,6 +174,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           </div>
         </section>
       )}
+
+      <ProjectCta next={null} />
     </>
   );
 }
