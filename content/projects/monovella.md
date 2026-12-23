@@ -1,32 +1,33 @@
 ---
 title: "Monovella"
-summary: "A connected-care platform that follows a patient from specialist consultation to a fulfilled prescription or completed lab test in one traceable journey."
+summary: "A pre-launch women's health platform connecting cycle tracking, specialist consultations and laboratory results in one patient-owned care plan."
 year: 2026
 kind: case-study
-tags: [Health, "Web & mobile"]
-stack: [Python, FastAPI, React Router, Expo, PostgreSQL, Redis, Docker]
-role: Product and engineering
-featured: false
+tags: [Health, "Web", Security]
+stack: [Python, FastAPI, TypeScript, React Router, PostgreSQL, Redis, Docker]
+role: CTO
+featured: true
+order: 5
+placeholder: false
+problem: "Patients need continuity between everyday health tracking, specialist consultations and laboratory results instead of disconnected records."
+solution: "A connected-care web application with a FastAPI backend, FHIR-aligned clinical records, verified providers and protected care workflows."
 ---
 
-Monovella is an early-stage health product, still in active development.
+Monovella is a women's health product for Nigeria. As CTO, I led the technical development of its MVP, from product architecture and full-stack implementation to deployment and testing.
 
-## The idea
+## The problem
 
-Most telemedicine tools stop at the consultation. Afterwards the patient is left to carry a prescription to a pharmacy or a lab request to a laboratory, and the clinical context gets lost along the way. Monovella keeps the consultation, the request, the booking, the payment, the fulfilment, the result and the notification in one care journey, all tied to the originating consultation and the patient's ID.
+Health tracking, consultations and laboratory testing often happen in separate systems. Monovella was designed to connect them, with the clinical context and resulting care plan kept together rather than relying on patients to carry information between providers.
 
-## The first release
+## What I built
 
-A vertical slice for gynecology and GP care, with a curated network of verified providers:
+- **Patient experience.** A responsive web application for cycle and symptom tracking, finding and booking verified clinicians, and accessing consultation outcomes and lab results.
+- **Clinical workflows.** Specialist scheduling, consultation notes, prescriptions, lab requests and results connected through a patient-owned care plan, using FHIR-aligned clinical data structures.
+- **Laboratory workflows.** Test availability, bookings and result uploads, with notifications connecting the patient and requesting specialist.
+- **Secure access.** Provider verification, role-based access, consent and auditability for sensitive health information.
+- **Full-stack architecture.** A TypeScript and React Router web PWA, backed by FastAPI, PostgreSQL and Redis, with background processing and integrated payment flows.
+- **Engineering delivery.** Docker-based local, test, staging and production environments, database migrations, automated checks and deployment workflows.
 
-- **Patients** find a specialist, book and pay for a consultation, then complete a prescription or lab request.
-- **Specialists** manage schedules, notes, prescriptions and the lab requests they raised, and see the results.
-- **Laboratories** manage tests, slots and capacity, and upload results.
-- **Pharmacies** manage opening hours and availability, and handle pickup or delivery.
-- **Admins** verify licences and credentials before a provider can serve patients.
+## Status
 
-## Engineering
-
-- A FastAPI backend, a React Router web app and an Expo (React Native) mobile app that share one product version.
-- Postgres and Redis, with uploaded files scanned for malware before they are accepted.
-- Local, test, staging and production stacks defined with Docker Compose, with the common tasks wrapped in one task runner so any contributor can start the whole stack with a few commands.
+The MVP was built and deployed to staging and production for testing and launch preparation. Public launch and adoption had not been completed during my involvement.

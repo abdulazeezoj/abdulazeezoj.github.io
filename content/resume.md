@@ -9,7 +9,7 @@ github: "github.com/abdulazeezoj"
 
 ## Professional Summary
 
-Full-Stack AI Engineer with 5+ years of experience building AI-powered products end to end, from interface and API to cloud infrastructure, since before the LLM boom: applications, data and document intelligence platforms, computer vision systems, and cloud-deployed services across financial services, health technology, agriculture, and enterprise SaaS. Experienced with Python, FastAPI, TypeScript, Next.js, RAG and agent workflows, multi-tenant systems, and production infrastructure on AWS, Azure, and GCP.
+Full-Stack AI Engineer with 5+ years of experience building products end to end across financial services, health technology, agriculture, and enterprise SaaS. Experienced in Python, FastAPI, TypeScript, React, RAG, agent workflows, computer vision, multi-tenant systems, and production infrastructure on AWS, Azure, and GCP.
 
 ## Core Skills
 
@@ -38,6 +38,13 @@ Full-Stack AI Engineer with 5+ years of experience building AI-powered products 
 - Developed modular connector, ingestion, and retrieval plugins for external-source synchronization, custom document processing, authorization-scoped access, and text, keyword, vector, and hybrid search.
 - Implemented tenant and document isolation across API and search operations using Keycloak JWT/OIDC validation, RBAC, cross-tenant reference checks, document ACLs, and OpenSearch document-level security.
 
+### Monovella | Nigeria ::: 2026
+
+*Chief Technology Officer (CTO)*
+
+- Led product architecture and full-stack development of a pre-launch women's health MVP, connecting cycle tracking, consultations, lab requests and results in patient-owned care plans.
+- Built a React Router/TypeScript web PWA and FastAPI backend with PostgreSQL, Redis, FHIR-aligned records, consent, role-based access, payment integration and Docker-based deployments.
+
 ### Intermediate Data Systems | Remote, South Africa ::: May 2024 – Feb 2026
 
 *Full-Stack AI Engineer, Contract*
@@ -56,6 +63,6 @@ Full-Stack AI Engineer with 5+ years of experience building AI-powered products 
 
 ## Education
 
-### Ahmadu Bello University, Zaria, Nigeria ::: Sep 2022 – Present
+### Ahmadu Bello University, Zaria, Nigeria ::: Sep 2022 to Nov 2026
 
-*B.Sc. Computer Science*
+*B.Sc. Computer Science (academic work completed; final results and transcript pending)*
