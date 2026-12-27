@@ -4,6 +4,7 @@ import { Badge } from "~/components/ui/badge";
 import { getPost } from "~/lib/content.server";
 import { formatDate } from "~/lib/format";
 import { absoluteUrl, personId, seoMeta } from "~/lib/seo";
+import { site } from "~/lib/site";
 import type { Route } from "./+types/post";
 
 export async function loader({ params }: Route.LoaderArgs) {
@@ -20,6 +21,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) =>
           description: loaderData.meta.summary,
           path: `/blog/${loaderData.meta.slug}`,
           type: "article",
+          image: loaderData.meta.cover,
           jsonLd: [
             {
               "@context": "https://schema.org",
@@ -28,6 +30,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) =>
               description: loaderData.meta.summary,
               datePublished: loaderData.meta.date,
               author: { "@id": personId },
+              ...(loaderData.meta.cover ? { image: `${site.url}${loaderData.meta.cover.path}` } : {}),
               mainEntityOfPage: absoluteUrl(`/blog/${loaderData.meta.slug}`),
               keywords: loaderData.meta.tags.join(", "),
             },
@@ -60,6 +63,15 @@ export default function Post({ loaderData }: Route.ComponentProps) {
           </Badge>
         ))}
       </div>
+      {meta.cover && (
+        <img
+          src={meta.cover.path}
+          alt={meta.cover.alt}
+          width={1200}
+          height={675}
+          className="mt-8 block h-auto w-full rounded-xl"
+        />
+      )}
       <div
         className="prose prose-neutral dark:prose-invert mt-10 max-w-none"
         dangerouslySetInnerHTML={{ __html: html }}
