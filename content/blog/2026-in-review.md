@@ -1,6 +1,6 @@
 ---
 title: "2026 in review: What I built and what I’m focusing on next"
-summary: "A year of building AI and healthcare software, publishing research on the web, and deciding which work to keep moving."
+summary: "A year of AI and healthcare engineering, building an academic journal website, and deciding which work to keep moving."
 date: 2026-12-27
 tags: [year-in-review, ai-engineering, software-engineering]
 cover:
@@ -14,7 +14,9 @@ I started 2026 with room for a lot of ideas. By the end of it, I was asking a di
 
 Through Omdena, I worked on the [PIND AI Service](/projects/pind-ai-service/), building the FastAPI backend and handling its AWS delivery. One of the questions I worked through was what should happen when someone opens a saved answer after losing access to its source. A citation tells you where the answer came from. It doesn’t give you permission to read it. The project is still in development.
 
-I also defended and submitted my Computer Science final-year project at Ahmadu Bello University. [MaHanya](https://github.com/abdulazeezoj/maihanya) simulates traffic at Sapon Under-bridge Junction in Abeokuta using synthetic traffic counts. A Transformer recommends a phase, but a rule-based scheduler decides what can run. The most useful comparison wasn’t against a fixed timer. It was against the same demand-aware approach without the model.
+At Vectuan.ai, I worked on [F13 Datastore](/projects/f13-datastore/), a self-hostable document intelligence platform for enterprise AI applications. Much of that work involved ingestion, hybrid search, and enforcing tenant and document-level permissions.
+
+I also defended and submitted my Computer Science final-year project at Ahmadu Bello University. [MaHanya](https://github.com/abdulazeezoj/maihanya) simulates traffic at Sapon Under-bridge Junction in Abeokuta using synthetic traffic counts. A Transformer recommends a phase, but a rule-based scheduler decides what can run. The most useful comparison wasn’t against a fixed timer. It was against the same demand-aware approach without the model. [I wrote about that comparison separately.](/blog/maihanya-transformer-vs-rules/)
 
 Not everything I built needed AI. I built the [JOSSDA website](https://jossda.com.ng/) for the Journal of Statistical Sciences and Data Analytics at ABU Zaria. The job was straightforward: give readers a place to find the research, open an article, and download the paper.
 
