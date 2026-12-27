@@ -76,3 +76,9 @@ Left out on purpose: phone number and GPA. Add them to `resume.md` if you want t
 ## Deploy
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages. One-time setup: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+## Analytics
+
+The production portfolio uses a single GA4 Google tag, loaded only after a visitor opts in. Visitors can turn it off via **Analytics settings** in the footer. Preview hosts never load the tag. Keep the separate Google Tag Manager container off this site unless replacing this integration.
+
+The site does not send manual page views. In the GA4 web stream, check **Enhanced measurement → Page views → Advanced settings → Page changes based on browser history events** for client-side navigation. Verify one initial page view and one per in-site navigation in DebugView; no collection before consent.
