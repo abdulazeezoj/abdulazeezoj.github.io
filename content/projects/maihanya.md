@@ -1,6 +1,6 @@
 ---
 title: "MaHanya"
-summary: "Priority-aware traffic signal control, simulated on real junction data, where a model suggests and a rule layer decides."
+summary: "A SUMO simulation of traffic-signal control at Sapon Under-bridge Junction, using synthetic traffic counts and a rule-based scheduler."
 year: 2026
 kind: public
 tags: [AI, "Web & mobile"]
@@ -14,7 +14,7 @@ Most junctions in growing Nigerian cities run on fixed-time signal plans: green 
 
 ## The approach
 
-1. Fit real vehicle-count data (peak and off-peak) to a statistical arrival distribution.
+1. Fit research-informed synthetic vehicle counts (peak and off-peak) to a statistical arrival distribution.
 2. Use it to calibrate a SUMO microscopic simulation of the junction.
 3. Train a lightweight Transformer encoder on simulated traffic states to recommend the next signal phase.
 4. Pass **every** recommendation through a deterministic rule-based scheduler (minimum and maximum green, transition intervals, anti-starvation, emergency-vehicle pre-emption) before it is applied.

@@ -85,11 +85,14 @@ type Options = {
   path: string;
   type?: "website" | "article";
   jsonLd?: object[];
+  image?: { path: string; alt: string };
 };
 
 /** Title, description, canonical, Open Graph, Twitter card and structured data for one page. */
-export function seoMeta({ title, description, path, type = "website", jsonLd = [] }: Options) {
+export function seoMeta({ title, description, path, type = "website", jsonLd = [], image }: Options) {
   const url = absoluteUrl(path);
+  const imageUrl = `${site.url}${image?.path ?? "/og.png"}`;
+  const imageAlt = image?.alt ?? `${site.name}, ${site.jobTitle}`;
   return [
     { title },
     { name: "description", content: description },
@@ -99,11 +102,15 @@ export function seoMeta({ title, description, path, type = "website", jsonLd = [
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:url", content: url },
-    { property: "og:image", content: `${site.url}/og.png` },
-    { property: "og:image:alt", content: `${site.name}, ${site.jobTitle}` },
+    { property: "og:image", content: imageUrl },
+    { property: "og:image:alt", content: imageAlt },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
+    ...(image ? [
+      { name: "twitter:image", content: imageUrl },
+      { name: "twitter:image:alt", content: imageAlt },
+    ] : []),
     ...jsonLd.map((json) => ({ "script:ld+json": json })),
   ];
 }
