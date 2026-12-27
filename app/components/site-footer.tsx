@@ -1,3 +1,4 @@
+import { AnalyticsPreferences } from "~/components/analytics-preferences";
 import { booking, site } from "~/lib/site";
 
 export function SiteFooter() {
@@ -27,6 +28,9 @@ export function SiteFooter() {
             <a className="hover:text-foreground" href="/rss.xml">
               RSS
             </a>
+          </li>
+          <li>
+            <AnalyticsPreferences />
           </li>
         </ul>
       </div>
