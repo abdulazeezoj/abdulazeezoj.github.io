@@ -72,6 +72,8 @@ Use `format: note` for a short note. The default is `article`. Optional `linkedi
 
 Use the capability tags already on the Projects page. For projects, separate the industry and the type of work from technical capabilities. Write only about approved public work. Draft files in this public repository can still be read on GitHub.
 
+Keep résumé-only experience in `content/resume.md` and its generated web and PDF representations. Obtain explicit owner approval before publishing it elsewhere. Check source, instructions, drafts, links, metadata, screenshots, build output and pull request notes for unintended references. Keep excluded work unnamed.
+
 Always quote `title` and `summary` if they contain a colon. A bad or missing field fails the build with the file name.
 
 ## Publish once and distribute widely

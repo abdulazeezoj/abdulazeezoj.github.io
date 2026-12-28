@@ -23,9 +23,9 @@ Not everything I built needed AI. I built the [JOSSDA website](https://jossda.co
 
 ## Healthtech
 
-As CTO at [ZisoCare](https://zisocare.com/), I led engineering work on an MVP for eye care, including specialist workflows and consultation follow-up. As Monovella’s co-founder and technical lead, I helped build its pre-launch women’s health MVP. Talking to founders and investors at COMEUP in Seoul gave me a question I’m still using: is the person with the problem also the person who would pay to solve it?
+I led engineering work on a healthcare MVP. As Monovella’s co-founder and technical lead, I helped build its pre-launch women’s health MVP. Talking to founders and investors at COMEUP in Seoul gave me a question I’m still using: is the person with the problem also the person who would pay to solve it?
 
-I explored that question with CareSeam by speaking with clinic operators and building a design preview. CareSeam is now on hold.
+I spoke with clinic operators about how they worked and built a design preview. Those conversations taught me to check two things before committing to development. Does the proposed workflow fit how people actually work? And if someone else would pay for it, what would make it worth their money?
 
 ## What I’m carrying into 2027
 

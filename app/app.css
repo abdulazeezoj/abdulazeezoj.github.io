@@ -310,9 +310,9 @@ code[data-theme*=" "] span {
     line-height: 1.2;
   }
   .resume-body h2 {
-    margin-top: 0.6rem;
+    margin-top: 0.4rem;
   }
   .resume-body h3 {
-    margin-top: 0.55rem;
+    margin-top: 0.35rem;
   }
 }

@@ -28,7 +28,7 @@ Use the install command to restore locked skills. For changes, keep `skills-lock
 
 ## Content and privacy
 
-- The existing RetroRehab and ReproGuide screenshots are cleared for public use. ZisoCare and CareSeam may be mentioned in the résumé. Their case studies require separate clearance before publication. Only mention owner-approved public work. Keep excluded ventures unnamed across source, drafts, metadata, links, screenshots and review text.
+- The existing RetroRehab and ReproGuide screenshots are cleared for public use. Keep owner-approved résumé-only experience in `content/resume.md` and its generated web and PDF representations. Any wider publication requires separate owner approval. Exclude these references from all other public material, including instructions, drafts, case studies, services, metadata, social links, screenshots and PR evidence. Only mention owner-approved public work. Keep excluded ventures unnamed across source, drafts, metadata, links, screenshots and review text.
 - Follow the [README](README.md) for project and Writing frontmatter. Keep project claims grounded in the case studies and preserve draft status. Review all changes for public disclosure, including drafts. Verify social discussion URLs before adding them.
 - Use `app/lib/services.ts` for services and FAQs and `app/lib/site.ts` for identity, contact and booking links. Keep the résumé frontmatter in sync.
 - Preserve approved testimonial wording in `app/lib/testimonials.ts`. Add quotes only with written approval and use whole sentences for excerpts.
