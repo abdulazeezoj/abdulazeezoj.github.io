@@ -64,14 +64,19 @@ export default function Post({ loaderData }: Route.ComponentProps) {
         ))}
       </div>
       {meta.cover && (
-        <img
-          src={meta.cover.path}
-          fetchPriority="high"
-          alt={meta.cover.alt}
-          width={1200}
-          height={675}
-          className="mt-8 block h-auto w-full rounded-xl"
-        />
+        <picture>
+          {meta.cover.mobile && (
+            <source media="(max-width: 600px)" srcSet={meta.cover.mobile} type="image/webp" />
+          )}
+          <img
+            src={meta.cover.path}
+            fetchPriority="high"
+            alt={meta.cover.alt}
+            width={1200}
+            height={675}
+            className="mt-8 block h-auto w-full rounded-xl"
+          />
+        </picture>
       )}
       <div
         className="prose prose-neutral dark:prose-invert mt-10 max-w-none break-words"

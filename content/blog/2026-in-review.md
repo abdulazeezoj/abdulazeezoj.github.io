@@ -5,6 +5,7 @@ date: 2026-12-27
 tags: [year-in-review, ai-engineering, software-engineering]
 cover:
   path: "/blog/2026-in-review.jpg"
+  mobile: "/blog/2026-in-review-small.webp"
   alt: "An open notebook with a flowchart, a junction sketch and a page of notes."
 ---
 

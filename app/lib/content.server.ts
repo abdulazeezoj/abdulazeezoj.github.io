@@ -56,6 +56,7 @@ const postSchema = z.object({
   summary: z.string(),
   cover: z.object({
     path: z.string().regex(/^\/blog\/[a-z0-9-]+\.jpg$/),
+    mobile: z.string().regex(/^\/blog\/[a-z0-9-]+\.webp$/).optional(),
     alt: z.string().trim().min(1),
   }).optional(),
   // YAML turns an unquoted 2026-01-31 into a Date; normalise back to a string
@@ -152,8 +153,10 @@ export function getPosts(): PostMeta[] {
   return Object.entries(postFiles)
     .map(([path, raw]) => {
       const { meta, body } = parse(path, raw, postSchema);
-      if (meta.cover && !existsSync(`public${meta.cover.path}`)) {
-        throw new Error(`${path}: cover "${meta.cover.path}" not found in /public`);
+      for (const image of [meta.cover?.path, meta.cover?.mobile]) {
+        if (image && !existsSync(`public${image}`)) {
+          throw new Error(`${path}: cover "${image}" not found in /public`);
+        }
       }
       return {
         ...meta,

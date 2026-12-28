@@ -66,6 +66,8 @@ For a project without a screenshot, use `diagram: f13-isolation` or `diagram: sa
 
 Create `content/blog/<slug>.md` with `title`, `summary`, `date` (YYYY-MM-DD), `tags` and optional `draft: true`.
 
+For an article cover, set `cover.path` to a JPEG under `/blog/` and supply `cover.alt`. An optional `cover.mobile` WebP of the same image and aspect ratio serves smaller screens. The JPEG remains the social preview.
+
 Use `format: note` for a short note. The default is `article`. Optional `linkedin` and `x` fields accept HTTPS links to individual public posts on those platforms. Confirm the destination and authorship before adding either link. The build checks URL format. Omit fields for unpublished posts.
 
 Use the capability tags already on the Projects page. For projects, separate the industry and the type of work from technical capabilities. Write only about approved public work. Draft files in this public repository can still be read on GitHub.
