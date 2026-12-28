@@ -43,6 +43,10 @@
     "unified": "^11.0.5",
     "zod": "^4.6.7"
   },
+  "overrides": {
+    "compression": "1.8.2",
+    "postcss-selector-parser": "6.1.6"
+  },
   "devDependencies": {
     "@react-router/dev": "^8.5.1",
     "@tailwindcss/typography": "^0.5.20",
