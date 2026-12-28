@@ -61,6 +61,9 @@ I’ve worked in software and applied AI engineering since 2021. I build web pro
 
 ## Additional work in 2026
 
+- **JOSSDA:** Built the live journal website for the Department of Statistics at Ahmadu Bello University.
+- **SLIMS:** Developed an internship logbook and review workflow for ABU. The project is on hold.
+
 - **ZisoCare:** As CTO, I led engineering for an eye-care MVP covering specialist workflows and consultation follow-up.
 - **CareSeam:** I interviewed clinic operators and built a design preview. The project is on hold.
 

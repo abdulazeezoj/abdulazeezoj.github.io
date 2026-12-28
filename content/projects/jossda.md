@@ -14,7 +14,7 @@ demo: https://jossda.com.ng/
 demoLabel: "Visit journal"
 ---
 
-I built the website for the Journal of Statistical Sciences and Data Analytics, published by the Department of Statistics at Ahmadu Bello University, Zaria.
+I built the live website that the Department of Statistics at Ahmadu Bello University, Zaria uses to host and publish the Journal of Statistical Sciences and Data Analytics.
 
 ## What readers needed
 

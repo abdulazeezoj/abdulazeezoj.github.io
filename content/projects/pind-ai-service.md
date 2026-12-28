@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Omdena PIND AI Service"
 summary: "A knowledge assistant for the PIND Foundation that checks access before searching documents and cites its sources."
 year: 2026

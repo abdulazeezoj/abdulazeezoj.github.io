@@ -43,8 +43,8 @@ export default function About({ loaderData }: Route.ComponentProps) {
           I've worked with international teams since 2021. I ask who will use a
           product, what has to work on day one and how we'll know it helps.
           For MaHanya, that meant testing whether a model improved on a simpler
-          set of rules. For Monovella, it meant keeping a patient's care plan
-          connected across consultations and lab visits.
+          set of rules. For JOSSDA, it meant helping readers find a paper
+          by author, topic or publication date.
         </p>
         <p className="mt-4 max-w-2xl leading-relaxed">
           I’m interested in long-term engineering roles, local and remote,

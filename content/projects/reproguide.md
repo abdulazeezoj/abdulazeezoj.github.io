@@ -12,8 +12,10 @@ role: AI engineer (Omdena)
 results:
   - { value: "~500", label: "pages of USDA manuals searched" }
   - { value: "~90%", label: "retrieval accuracy in evaluation" }
-featured: false
-order: 6
+featured: true
+order: 3
+problem: "Farmers needed to find a specific answer across hundreds of pages of manuals."
+solution: "I built the web interface and API for an assistant that links each answer to the relevant page."
 image: /screenshots/reproguide.webp
 imageAlt: "The ReproGuide chat screen: past chats on the left, and in the main panel an answer with numbered source documents listed under it, followed by a new question about the causes of abortion in pigs"
 ---

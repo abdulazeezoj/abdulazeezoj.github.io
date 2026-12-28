@@ -5,7 +5,7 @@ export const services = [
     name: "Software & Product Engineering",
     description:
       "I turn manual workflows into web applications and SaaS products. I build the interface, backend, APIs and data pipelines, and connect them to the systems your team already uses.",
-    examples: ["monovella", "jossda", "f13-datastore", "abu-slims"],
+    examples: ["jossda", "f13-datastore", "reproguide"],
   },
   {
     id: "ai",
@@ -19,14 +19,14 @@ export const services = [
     name: "Cloud & Systems Engineering",
     description:
       "I design secure systems that can handle growth and recover from failed releases. I use infrastructure as code, automated tests, deployment pipelines and monitoring to make changes safer to ship.",
-    examples: ["pind-ai-service", "sancopilot", "gridscope"],
+    examples: ["sancopilot", "gridscope"],
   },
   {
     id: "consulting",
     name: "Technical Consulting",
     description:
       "I work with you to clarify the business problem, assess feasibility and weigh architecture choices. We can review an existing system or plan a first release with clear priorities and risks.",
-    examples: ["maihanya", "monovella", "brupy"],
+    examples: ["maihanya", "brupy"],
   },
 ] as const;
 
