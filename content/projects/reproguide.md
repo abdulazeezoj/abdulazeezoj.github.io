@@ -28,8 +28,8 @@ A farmer with a specific question might have to search hundreds of pages for an 
 
 I built the React interface and FastAPI backend. I worked on sign-in, conversation history and the retrieval workflow that links answers to pages in the manuals.
 
-The application uses PostgreSQL for conversation history and Qdrant for passage retrieval. The team deployed it on Google Cloud.
+I used Qdrant to retrieve relevant passages and PostgreSQL to keep conversation history. This lets a farmer ask a follow-up question and check the source of the answer. The team deployed the application on Google Cloud.
 
 ## Result
 
-The project reported roughly 90% retrieval accuracy in its evaluation of passage search across about 500 pages of manuals.
+The project reported roughly 90% retrieval accuracy in its evaluation of passage search across about 500 pages of manuals. That figure describes retrieval of relevant passages.

@@ -50,19 +50,17 @@ export default function About({ loaderData }: Route.ComponentProps) {
           I’m interested in long-term engineering roles, local and remote,
           as well as contracts, technical consulting and collaborations.
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
+        <Button asChild variant="outline" className="mt-6">
+          <Link to="#contact">Get in touch</Link>
+        </Button>
+        <div id="resume" className="mt-12 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-display text-3xl font-medium tracking-tight">Résumé</h2>
           <Button asChild>
             <a href={site.resume} download>
               <Download /> Download résumé (PDF)
             </a>
           </Button>
-          <Button asChild variant="outline">
-            <Link to="#contact">Get in touch</Link>
-          </Button>
         </div>
-        <h2 id="resume" className="font-display mt-16 text-3xl font-medium tracking-tight">
-          Résumé
-        </h2>
       </section>
 
       <article aria-label="Résumé" className="resume mt-6 rounded-2xl border p-6 sm:p-10 print:mt-0 print:rounded-none print:border-0 print:p-0">

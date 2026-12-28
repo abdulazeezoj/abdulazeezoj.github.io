@@ -33,4 +33,4 @@ A small win worth keeping: I reached a 99-day streak on Duolingo while learning 
 
 I want the same consistency in my work without spreading myself as thin. My focus is long-term engineering work. I’ll use this blog to keep a record of what I build, what I learn, and what changes my mind.
 
-I’m open to remote roles in full-stack AI and Python backend engineering. If your team is working on something in that space, [here’s my work](/projects/).
+I’m open to remote software engineering roles, especially in full-stack development, applied AI and Python backend engineering. If your team is working on something in that space, [here’s my work](/projects/).

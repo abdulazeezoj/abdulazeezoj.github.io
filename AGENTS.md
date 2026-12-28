@@ -12,7 +12,7 @@ Use Bun 1.5.0 for dependency management and scripts. React Router's CLI requires
 - `bun run build` prerenders the site and generates the 404 page and résumé PDF.
 - `bun run preview` serves the built site. Check layout changes at phone and desktop widths.
 
-Run typecheck and build before handing off changes. Edit source files in `app/`, `content/` and `public/`. React Router prerenders the routes in `react-router.config.ts` for static hosting.
+Run typecheck, build and `bun scripts/verify-build.mjs` before handing off changes. Edit source files in `app/`, `content/` and `public/`. React Router prerenders the routes in `react-router.config.ts` for static hosting.
 
 ## Project skills
 
@@ -28,7 +28,7 @@ Use the install command to restore locked skills. For changes, keep `skills-lock
 
 ## Content and privacy
 
-- The existing RetroRehab and ReproGuide screenshots are cleared for public use. ZisoCare and CareSeam may be mentioned in the résumé. Their case studies require separate clearance before publication. Leave Sinovx and Sinovx Academy out of public content until the owner requests otherwise.
+- The existing RetroRehab and ReproGuide screenshots are cleared for public use. ZisoCare and CareSeam may be mentioned in the résumé. Their case studies require separate clearance before publication. Only mention owner-approved public work. Keep excluded ventures unnamed across source, drafts, metadata, links, screenshots and review text.
 - Follow the [README](README.md) for project and Writing frontmatter. Keep project claims grounded in the case studies and preserve draft status. Review all changes for public disclosure, including drafts. Verify social discussion URLs before adding them.
 - Use `app/lib/services.ts` for services and FAQs and `app/lib/site.ts` for identity, contact and booking links. Keep the résumé frontmatter in sync.
 - Preserve approved testimonial wording in `app/lib/testimonials.ts`. Add quotes only with written approval and use whole sentences for excerpts.

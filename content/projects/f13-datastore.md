@@ -24,8 +24,8 @@ Two people can search for the same thing and be entitled to different results. A
 
 ## My contribution
 
-I designed plugins for document ingestion, background processing and search. Keeping those parts separate makes it easier to add another source without rewriting the search service.
+I separated connectors, ingestion and retrieval into plugins. A team can add a document source without rewriting search, or change how it ranks results without rebuilding the connector.
 
-For hybrid search in OpenSearch, I implemented access checks in both the API and the search engine. The API checks who is making the request. The search engine filters results using the caller’s permissions.
+I implemented access checks in the API and in OpenSearch. The API checks the caller’s organisation and permissions. The search engine applies document-level restrictions again, so a query that misses a filter still has a second check.
 
-That gives applications such as internal search tools and AI assistants a common way to retrieve documents within the user’s access rights.
+The platform supports hybrid search across multiple sources. Each organisation can host it and use it for internal search or as the document layer behind an assistant.

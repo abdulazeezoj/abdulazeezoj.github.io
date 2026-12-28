@@ -18,15 +18,15 @@ I work on the AI service for a knowledge portal that Omdena is building for the 
 
 ## The problem
 
-A citation tells you where an answer came from. What happens when someone opens a saved answer after losing access to its source?
-
-Access can change after a document has been indexed or a question has been answered.
+When someone loses access to a shared document, a search must respect that change even if the document is already indexed.
 
 ## My contribution
 
-I built the FastAPI service and the background pipeline for processing documents. The service checks access before searching and cites the passages it uses to answer a question. When it can’t find enough evidence, it says so.
+I built the FastAPI service to check permissions on the server before each search. Revoking a share blocks new retrieval from that source. I also worked through what should happen to saved answers when access changes. A citation alone can’t establish permission to read the source.
 
-I also wrote the infrastructure configuration in Terraform and automated testing and deployment with GitHub Actions.
+I put document processing in a background queue with retries. A failed job can be retried independently of the person’s search.
+
+I used Terraform for the AWS infrastructure and GitHub Actions to automate delivery. The pipeline verifies each release and rolls back to the previous version if verification fails.
 
 ## Status
 

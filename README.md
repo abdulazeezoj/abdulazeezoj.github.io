@@ -91,7 +91,7 @@ For a useful observation already published on LinkedIn or X, ask an agent to dra
 
 The About page is `content/resume.md`. Contact details live in its frontmatter and the body is normal Markdown. The build checks the name, title, location and contact fields against `app/lib/site.ts`. A heading written as `### Company | Place ::: Mar 2026 – Present` shows the dates right-aligned.
 
-`bun run build` also generates `build/client/Abdulazeez-Jimoh-Resume.pdf` from that same file with [pdfmake](https://pdfmake.github.io/docs/) (`scripts/make-pdf.mjs`). It uses EB Garamond on US Letter and the build enforces a two-page limit. To test the "Download résumé" button, run `bun run build` followed by `bun run preview`.
+`bun run build` also generates `build/client/Abdulazeez-Jimoh-Resume.pdf` from that same file with [pdfmake](https://pdfmake.github.io/docs/) (`scripts/make-pdf.mjs`). It uses EB Garamond on US Letter and the artifact check enforces a one-page résumé. To test the "Download résumé" button, run `bun run build` followed by `bun run preview`.
 
 Inspect the output after every change. Aim for one readable page. The PDF script supports paragraphs, bullet lists, `**bold**`, `*italic*`, links and the two heading levels used in `resume.md`; anything else fails the build with a clear message rather than being dropped. If you change the page's look, the PDF layout is in that script and is styled separately.
 
@@ -99,10 +99,17 @@ Left out on purpose: phone number and GPA. Add them to `resume.md` if you want t
 
 ## Deploy
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages. The workflow installs Bun 1.5.0 and Node.js 22, uses the frozen lockfile, checks types, builds and uploads only `build/client`. One-time setup: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+Pull requests targeting `main` run `.github/workflows/validate.yml` with read-only repository access. It checks the frozen install, types, production build, Pages files, one-page PDF and historical RSS identities. Run `bun scripts/verify-build.mjs` after building to reproduce the artifact checks. Keep the original slashless RSS GUIDs even when canonical article links end in a slash.
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages. The workflow installs Bun 1.5.0 and Node.js 22.22.0, uses the frozen lockfile, checks types, builds and uploads only `build/client`. The build and deployment jobs require the `main` branch, including on manual dispatch. One-time setup: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## Analytics
 
 The production portfolio uses a single GA4 Google tag, loaded only after a visitor opts in. Visitors can turn it off via **Analytics settings** in the footer. Preview hosts never load the tag. Keep the separate Google Tag Manager container off this site unless replacing this integration.
 
-With consent, the site records an email action as `contact_click` with only the channel. Enable Enhanced Measurement for outbound web links and file downloads to count booking links, professional profiles and résumé downloads. Avoid custom duplicates. The site does not send manual page views. In the GA4 web stream, check **Enhanced measurement → Page views → Advanced settings → Page changes based on browser history events** for client-side navigation. Verify one initial page view and one per in-site navigation in DebugView; no collection before consent.
+With consent, the site records an email action as `contact_click` with only the channel. Enable Enhanced Measurement for outbound web links and file downloads to count booking links, professional profiles and résumé downloads. Avoid custom duplicates. The site does not send manual page views. In the GA4 web stream, check **Enhanced measurement → Page views → Advanced settings → Page changes based on browser history events** for client-side navigation. After an approved production deployment, verify the following in a fresh browser profile with GA4 DebugView and the network panel.
+
+1. Before choosing, confirm there are no Google tag or collection requests. Decline and reload to check that the choice persists.
+2. Enable analytics from the footer. Check for one tag, one initial page view and one page view per in-site navigation.
+3. Check that a résumé download and a booking or profile click each produce a single Enhanced Measurement event. Check that an email click sends only the channel in the custom event. Inspect for personal data.
+4. Turn analytics off, navigate and reload. Confirm collection stops and the choice persists. Check that preview hosts stay silent even after opt-in.

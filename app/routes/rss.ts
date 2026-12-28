@@ -11,7 +11,7 @@ export function loader() {
       (p) => `    <item>
       <title>${esc(p.title)}</title>
       <link>${absoluteUrl(`/blog/${p.slug}`)}</link>
-      <guid>${absoluteUrl(`/blog/${p.slug}`)}</guid>
+      <guid>${site.url}/blog/${p.slug}</guid>
       <pubDate>${new Date(`${p.date}T00:00:00Z`).toUTCString()}</pubDate>
       <description>${esc(p.summary)}</description>
     </item>`,

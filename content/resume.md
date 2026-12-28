@@ -9,7 +9,7 @@ github: "github.com/abdulazeezoj"
 
 ## Professional Summary
 
-I have 5+ years of experience building web products, backend services and data platforms for international teams in finance, healthcare, agriculture and enterprise software. I turn business needs into working software.
+I’ve worked in software and applied AI engineering since 2021. I build web products, backend services, data platforms and intelligent systems with international teams in finance, healthcare, agriculture and enterprise software.
 
 ## Core Skills
 
@@ -28,13 +28,13 @@ I have 5+ years of experience building web products, backend services and data p
 *AI Engineer and DevOps, Contract*
 
 - Building the PIND AI Service with FastAPI, PostgreSQL, pgvector, LangGraph, Taskiq and OpenAI. It checks access before retrieval and cites sources.
-- Built asynchronous ingestion with retries, usage limits and analytics. Provisioned AWS with Terraform and automated tests, migrations, deployment and rollback with GitHub Actions.
+- Built asynchronous ingestion with retries and usage limits. Provisioned AWS with Terraform and automated tests, migrations, release checks and rollback with GitHub Actions.
 
 ### Vectuan.ai | Remote ::: Mar 2026 – Present
 
 *Full-Stack AI Engineer, Contract*
 
-- Designed ingestion and hybrid search plugins for F13 Datastore, a self-hostable document platform, using FastAPI, OpenSearch, RabbitMQ, Celery and RustFS.
+- Designed connector, ingestion and hybrid search plugins for F13 Datastore, a self-hostable document platform, using FastAPI, OpenSearch, RabbitMQ, Celery and RustFS.
 - Enforced tenant and document isolation across the API and search engine with Keycloak and role-based access controls.
 
 ### Monovella | Nigeria ::: 2026

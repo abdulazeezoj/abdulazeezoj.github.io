@@ -46,7 +46,15 @@ function Chip({
 export default function Projects({ loaderData }: Route.ComponentProps) {
   const { projects } = loaderData;
   const tags = [...new Set(projects.flatMap((p) => p.tags))].sort();
-  const [tag, setTag] = useState<string | null>(null);
+  const [tag, setTag] = useState("");
+  const filters = [
+    { value: "", label: "All", count: projects.length },
+    ...tags.map((value) => ({
+      value,
+      label: value,
+      count: projects.filter((p) => p.tags.includes(value)).length,
+    })),
+  ];
   const shown = tag ? projects.filter((p) => p.tags.includes(tag)) : projects;
   const groups = [
     { title: "Selected work", id: "selected" },
@@ -68,35 +76,47 @@ export default function Projects({ loaderData }: Route.ComponentProps) {
         <h1 className="font-display text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
           Projects
         </h1>
-        <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed text-pretty">
+        <p className="text-muted-foreground mt-4 max-w-xl text-base leading-relaxed text-pretty sm:mt-6 sm:text-lg">
           Explore the problems I worked on, the decisions I made and what
-          each project delivered. Filter by engineering capability.
+          each project delivered.
         </p>
       </div>
 
+      <label className="mt-5 block text-sm font-medium md:hidden">
+        Filter by capability
+        <select
+          value={tag}
+          onChange={(event) => setTag(event.target.value)}
+          className="bg-background text-foreground focus-visible:ring-ring mt-2 block min-h-11 w-full rounded-xl border px-3 focus-visible:ring-2"
+        >
+          {filters.map(({ value, label, count }) => (
+            <option key={value} value={value}>
+              {label} ({count})
+            </option>
+          ))}
+        </select>
+      </label>
+
       <div
-        className="mt-8 flex flex-wrap gap-2"
+        className="mt-8 hidden flex-wrap gap-2 md:flex"
         role="group"
-        aria-label="Filter by tag"
+        aria-label="Filter by capability"
       >
-        <Chip active={tag === null} onClick={() => setTag(null)}>
-          All <sup className="opacity-60">{projects.length}</sup>
-        </Chip>
-        {tags.map((t) => (
-          <Chip key={t} active={tag === t} onClick={() => setTag(t)}>
-            {t}{" "}
-            <sup className="opacity-60">
-              {projects.filter((p) => p.tags.includes(t)).length}
-            </sup>
+        {filters.map(({ value, label, count }) => (
+          <Chip key={value} active={tag === value} onClick={() => setTag(value)}>
+            {label} <sup className="opacity-60">{count}</sup>
           </Chip>
         ))}
       </div>
 
-      <div aria-live="polite">
+      <p role="status" className="sr-only">
+        {shown.length} {shown.length === 1 ? "project" : "projects"} shown
+      </p>
+      <div>
         {groups.map((g) => (
           <section
             key={g.title}
-            className="mt-12"
+            className="mt-8 md:mt-12"
             aria-labelledby={`g-${g.id}`}
           >
             <h2

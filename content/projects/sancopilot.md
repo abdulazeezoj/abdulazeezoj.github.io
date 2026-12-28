@@ -34,7 +34,7 @@ I worked on SanCopilot as a full-stack AI engineer at Intermediate Data Systems.
 
 A consultant needs to know where an answer came from. I worked on retrieval, source citations and access controls so the assistant could answer from documents the consultant was allowed to read.
 
-I implemented input and output guardrails, retrieval evaluation and production monitoring. The Outlook add-in let consultants use the assistant while drafting a message.
+I implemented input and output guardrails and evaluated retrieval to check whether the assistant found relevant material. I also monitored the service in production. The Outlook add-in let consultants use the assistant while drafting a message.
 
 ## Reported results
 

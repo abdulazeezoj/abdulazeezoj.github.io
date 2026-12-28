@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -16,6 +14,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,19 +28,17 @@ jobs:
       - run: bun run typecheck
       - run: bun run build
       - name: Verify the Pages artifact
-        run: |
-          test -s build/client/index.html
-          test -s build/client/404.html
-          test -s build/client/Abdulazeez-Jimoh-Resume.pdf
-          test -s build/client/sitemap.xml
-          test -s build/client/rss.xml
-          test -s build/client/llms.txt
+        run: bun scripts/verify-build.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/client
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages

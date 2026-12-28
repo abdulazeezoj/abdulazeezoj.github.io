@@ -47,12 +47,15 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         >
           Building software that solves <span className="text-brand">real problems.</span>
         </h1>
-        <p className="text-muted-foreground mx-auto mt-6 max-w-xl text-base leading-relaxed text-pretty sm:text-lg">
+        <p className="text-muted-foreground mx-auto mt-4 max-w-xl text-base leading-relaxed text-pretty sm:text-lg">
           I work with businesses, startups and engineering teams to design,
           build and deliver reliable software products, intelligent systems
           and scalable technical solutions.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <p className="mx-auto mt-3 max-w-xl text-sm font-medium text-balance">
+          I’ve built software with international teams since 2021.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button asChild size="lg">
             <Link to="/projects">Explore my work</Link>
           </Button>
@@ -60,12 +63,12 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <Link to="#contact">Get in touch</Link>
           </Button>
         </div>
-        <Link to="/about#resume" className="mt-4 inline-block py-2 text-sm underline underline-offset-4">
+        <Link to="/about#resume" className="mt-2 inline-block py-2 text-sm underline underline-offset-4">
           View résumé
         </Link>
       </section>
 
-      <section className="mt-20" aria-labelledby="selected">
+      <section className="mt-12 sm:mt-20" aria-labelledby="selected">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
           <h2 id="selected" className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Selected work

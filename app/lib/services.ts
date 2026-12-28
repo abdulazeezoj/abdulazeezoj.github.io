@@ -5,7 +5,7 @@ export const services = [
     name: "Software & Product Engineering",
     description:
       "I turn manual workflows into web applications and SaaS products. I build the interface, backend, APIs and data pipelines, and connect them to the systems your team already uses.",
-    examples: ["monovella", "f13-datastore", "abu-slims", "vegemi"],
+    examples: ["monovella", "jossda", "f13-datastore", "abu-slims"],
   },
   {
     id: "ai",
@@ -33,7 +33,7 @@ export const services = [
 export const faqs = [
   {
     q: "Can you build software without AI?",
-    a: "Yes. I build web applications, APIs, integrations and data platforms. For Monovella, the challenge was connecting patient, clinician and laboratory workflows in one care plan.",
+    a: "Yes. I build web applications, APIs, integrations and data platforms. For JOSSDA, I built a journal website where readers can browse research and download papers.",
   },
   {
     q: "How do you decide where to use AI?",

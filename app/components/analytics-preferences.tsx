@@ -124,7 +124,7 @@ export function AnalyticsPreferences() {
         <section
           id="analytics-choices"
           aria-labelledby="analytics-heading"
-          className="border-border bg-background text-foreground fixed inset-x-3 bottom-3 z-50 rounded-xl border p-4 text-sm shadow-lg sm:right-5 sm:bottom-5 sm:left-auto sm:max-w-sm print:hidden"
+          className="border-border bg-background text-foreground rounded-xl border p-4 text-sm shadow-lg sm:fixed sm:right-5 sm:bottom-5 sm:z-50 sm:max-w-sm print:hidden"
           onKeyDown={(event) => {
             if (event.key === "Escape") dismiss();
           }}
