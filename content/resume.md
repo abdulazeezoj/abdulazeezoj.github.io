@@ -62,7 +62,6 @@ I have 5+ years of experience building web products, backend services and data p
 ## Additional work in 2026
 
 - **ZisoCare:** As CTO, I led engineering for an eye-care MVP covering specialist workflows and consultation follow-up.
-- **Sinovx Academy:** I worked with the Sinovx team on an early version of the training platform.
 - **CareSeam:** I interviewed clinic operators and built a design preview. The project is on hold.
 
 ## Education

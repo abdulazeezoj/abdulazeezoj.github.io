@@ -28,7 +28,7 @@ Use the install command to restore locked skills. For changes, keep `skills-lock
 
 ## Content and privacy
 
-- The existing RetroRehab and ReproGuide screenshots are cleared for public use. ZisoCare, Sinovx Academy and CareSeam may be mentioned in the résumé. Their case studies require separate clearance before publication.
+- The existing RetroRehab and ReproGuide screenshots are cleared for public use. ZisoCare and CareSeam may be mentioned in the résumé. Their case studies require separate clearance before publication. Leave Sinovx and Sinovx Academy out of public content until the owner requests otherwise.
 - Follow the [README](README.md) for project and Writing frontmatter. Keep project claims grounded in the case studies and preserve draft status. Review all changes for public disclosure, including drafts. Verify social discussion URLs before adding them.
 - Use `app/lib/services.ts` for services and FAQs and `app/lib/site.ts` for identity, contact and booking links. Keep the résumé frontmatter in sync.
 - Preserve approved testimonial wording in `app/lib/testimonials.ts`. Add quotes only with written approval and use whole sentences for excerpts.
