@@ -1,14 +1,18 @@
 ---
 title: "Vegemi"
-summary: "A containerised recommendation service for a live iOS and Android app, matching users' food preferences against daily nutritional targets."
+summary: "A recommendation API for an existing iOS and Android app that matches food preferences with daily nutrition targets."
 kind: case-study
-tags: [AI]
+category: professional
+industry: "FoodTech"
+status: "Mobile app integration"
+tags: ["Backend & data systems","Applied AI"]
 stack: [Python, FastAPI, Docker]
 role: AI engineer (Omdena)
 featured: false
+order: 7
 ---
 
-Vegemi is a food-tech product with a live iOS and Android app. I built the recommendation service behind it as part of my work with Omdena.
+I built Vegemi’s recommendation service at Omdena. The existing mobile app needed a way to suggest foods that matched a user’s preferences and nutritional goals.
 
 ## The idea
 
@@ -18,4 +22,4 @@ Eating well is easier when suggestions fit both your tastes and your nutritional
 
 - **A recommendation service.** It matches each user's preferences against daily RDA targets, using the Fineli50 nutritional dataset as the source of nutrient data.
 - **A FastAPI backend, packaged in containers.** The mobile apps call it over HTTP, and Docker makes it straightforward to run the same way in development and in production.
-- **Designed for a live product.** The service backs an app that real users install on both iOS and Android, so a clear, stable API mattered as much as the matching logic.
+- **Integration.** Both mobile clients use the same API. Keeping the matching logic on the server lets the two apps use the same recommendations.

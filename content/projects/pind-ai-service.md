@@ -1,16 +1,17 @@
 ---
 title: "Omdena PIND AI Service"
-summary: "A permission-aware knowledge assistant for the PIND portal that answers from approved documents and cites its sources. I build the AI service and run its AWS delivery, in progress with Omdena."
+summary: "An assistant for the PIND portal that checks access before searching and cites its sources. I build the backend and manage AWS delivery with Omdena."
 year: 2026
 kind: case-study
-tags: [AI, Security]
+category: professional
+industry: "Development organisations"
+status: "In development"
+tags: ["Backend & data systems","Applied AI","Cloud & DevOps","Security & access control"]
 stack: [Python, FastAPI, PostgreSQL, pgvector, LangGraph, OpenAI, Redis, AWS, Terraform, GitHub Actions]
 role: AI engineer (Omdena)
-featured: true
-order: 4
+featured: false
+order: 5
 diagram: pind-access-first
-problem: "Teams across two organisations keep their knowledge in documents and records, and an AI assistant must only ever answer from what each person is allowed to read."
-solution: "A permission-aware assistant that checks access on the server before any search and answers only with cited sources, deployed on AWS with Terraform and GitHub Actions. In progress with Omdena."
 ---
 
 The PIND AI Service is the AI backend for a knowledge portal that Omdena is building for the PIND Foundation. The pilot connects two partner organisations, each with its own private knowledge, and an assistant embedded in both portals. The work is still in progress, so this page describes what the service is designed to do and what already works.
@@ -34,6 +35,6 @@ I wrote the infrastructure as Terraform (ECS Fargate, PostgreSQL, Valkey, S3, Co
 
 ## Status
 
-Search, ingestion and cited chat with saved history work end to end. Still to come: OCR for scanned files, project-records access once the platform provides it, and the feedback review workflow.
+The service is still in development. Search, ingestion and cited chat with saved history work end to end. Still to come: OCR for scanned files, project-records access once the platform provides it, and the feedback review workflow.
 
 Built with FastAPI, PostgreSQL with `pgvector`, Taskiq on Redis, LangGraph and OpenAI. Development uses synthetic data only, and the client's code and documents stay private.

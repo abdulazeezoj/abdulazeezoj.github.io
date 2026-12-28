@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import { site } from "~/lib/site";
 
 const measurementId = "G-KVLH75X6YD";
 const preferenceKey = "portfolio-analytics-v1";
 const tagId = "portfolio-google-analytics";
 const disableKey = `ga-disable-${measurementId}` as const;
-const productionHost = "abdulazeezoj.github.io";
+const productionHost = new URL(site.url).hostname;
 
 type Preference = "allow" | "decline";
 type AnalyticsWindow = Window & {
@@ -69,6 +70,20 @@ export function AnalyticsPreferences() {
   }, []);
 
   useEffect(() => {
+    if (preference !== "allow" || window.location.hostname !== productionHost) return;
+
+    // GA4 Enhanced Measurement handles web links and PDF downloads. For email
+    // actions, send only the channel, never the address, subject or message.
+    const onContact = (event: MouseEvent) => {
+      if (!(event.target instanceof Element) || !event.target.closest('a[href^="mailto:"]')) return;
+      const analytics = window as AnalyticsWindow;
+      if (!analytics[disableKey]) analytics.gtag?.("event", "contact_click", { channel: "email" });
+    };
+    document.addEventListener("click", onContact);
+    return () => document.removeEventListener("click", onContact);
+  }, [preference]);
+
+  useEffect(() => {
     if (visible && openedFromFooter) heading.current?.focus();
   }, [visible, openedFromFooter]);
 
@@ -119,7 +134,7 @@ export function AnalyticsPreferences() {
           </h2>
           <p className="text-muted-foreground mt-1">
             If you allow it, this site uses Google Analytics and cookies to see which pages people
-            visit. No advertising.
+            visit and which links people use. No advertising.
             {" "}
             <a className="underline" href="https://policies.google.com/technologies/partner-sites">
               How Google uses this data

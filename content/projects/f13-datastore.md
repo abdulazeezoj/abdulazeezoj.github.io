@@ -1,19 +1,22 @@
 ---
 title: "F13 Datastore"
-summary: "A self-hostable, multi-tenant document-intelligence platform that feeds enterprise RAG pipelines, with strict tenant and document isolation."
+summary: "A self-hostable data platform that lets applications search documents across multiple systems while keeping each organisation’s data separate."
 year: 2026
 kind: case-study
-tags: [AI, Security]
+category: professional
+industry: "Enterprise software"
+status: "Self-hosted data platform"
+tags: ["Backend & data systems","Security & access control"]
 stack: [FastAPI, OpenSearch, RabbitMQ, Celery, RustFS, Keycloak]
 role: Full-stack AI engineer (contract)
 featured: true
-order: 3
+order: 2
 diagram: f13-isolation
-problem: "A company's documents sit in many different systems, and an AI assistant must only ever find and return what each person is allowed to see."
-solution: "A self-hostable, multi-tenant document platform with hybrid search and strict tenant and document-level access control."
+problem: "Teams need to search across systems without exposing one customer’s records to another."
+solution: "I built a data platform with modular ingestion, hybrid search and access checks at the API and search layers."
 ---
 
-F13 Datastore is the document layer behind enterprise RAG pipelines, built for an enterprise AI software company. A company points it at its documents, and applications and AI agents can then search and retrieve the right ones, only the ones each user is allowed to see.
+I built F13 Datastore for an enterprise software company. It lets teams connect several document sources and search them from one place. An internal search tool, a customer portal or an AI assistant can use the same platform.
 
 ## The problem
 
@@ -36,6 +39,6 @@ Isolation is enforced in layers rather than in one place:
 - Document-level access control lists decide which documents a caller may see.
 - OpenSearch document-level security applies the same rules inside the search engine, so a query cannot return what the caller is not allowed to read.
 
-## Why it matters
+## What the platform supports
 
-Putting the rules in the API *and* in the search engine means a bug in one layer does not silently expose data. The same design principle runs through my other work: keep the part that must never go wrong simple, explicit and separately testable.
+Customers can host the platform themselves and add a connector without rewriting the search service. Checking permissions in both the API and the search engine reduces the risk that a mistake in one layer exposes a document.

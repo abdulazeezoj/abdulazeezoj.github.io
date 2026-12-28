@@ -1,7 +1,5 @@
-import { CalendarDays } from "lucide-react";
 import { Link } from "react-router";
 import { Button } from "~/components/ui/button";
-import { booking, contactHref } from "~/lib/site";
 
 export function ProjectCta({
   next,
@@ -17,31 +15,15 @@ export function ProjectCta({
         id="cta-title"
         className="font-display text-2xl font-medium tracking-tight"
       >
-        Have a similar problem?
+        Interested in working together?
       </h2>
-      <p className="text-muted-foreground mt-2 max-w-md">
-        Tell me what you're trying to solve, or the idea you want built.
-      </p>
-      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <div className="mt-4 flex flex-wrap items-center gap-4">
         <Button asChild>
-          <a href={booking.discovery.href}>
-            <CalendarDays /> Book a {booking.discovery.minutes}-minute discovery
-            call
-          </a>
+          <Link to="/about#contact">Get in touch</Link>
         </Button>
-        <a
-          href={contactHref}
-          className="text-muted-foreground hover:text-foreground text-sm underline underline-offset-4"
-        >
-          or email me
-        </a>
-        <span className="text-muted-foreground flex items-center gap-2 text-sm">
-          <span
-            className="size-2 rounded-full bg-emerald-500"
-            aria-hidden="true"
-          />
-          Limited availability for new projects
-        </span>
+        <Link className="text-sm underline underline-offset-4" to="/about#resume">
+          View résumé
+        </Link>
       </div>
       {next && (
         <div className="mt-8 border-t pt-5">

@@ -202,17 +202,17 @@ function SanFull() {
 /* ---------- PIND AI Service: access is checked before anything is retrieved ---------- */
 
 const PIND_CLAIM =
-  "A question is checked on the server before any search: who is asking, which organisation, and which documents and records they may read. Only those passages are searched, from project records, the user's own organisation's documents and the other organisation's items shared as Public. The assistant answers only with passages found in that turn, with citations, and says so when the evidence is missing.";
+  "The server checks identity, organisation and permissions before searching documents. The assistant cites passages from that search or says when it lacks evidence. Project records are planned for a later phase.";
 
 function PindCompact() {
   const p = "pindc";
   return (
     <svg viewBox="0 0 340 255" role="img" aria-label={PIND_CLAIM} className={svgClass}>
       <Defs p={p} />
-      <Box x={0} y={16} w={90} h={52} lines={["Project", "records"]} />
+      <Box x={0} y={16} w={90} h={52} dashed lines={["Records", "(planned)"]} />
       <Box x={0} y={101} w={90} h={52} lines={["Own org's", "documents"]} />
       <Box x={0} y={186} w={90} h={52} dashed lines={["Other org's", "Public only"]} />
-      <Line p={p} d="M90 42 H112" />
+      <Line p={p} d="M90 42 H112" dashed />
       <Line p={p} d="M90 127 H112" />
       <Line p={p} d="M90 212 H112" />
       <Box x={112} y={16} w={110} h={223} brand lines={[["Access check", "bold"], ["before any", "muted"], ["retrieval", "muted"]]} />
@@ -227,11 +227,11 @@ function PindFull() {
   return (
     <svg viewBox="0 0 720 300" role="img" aria-label={PIND_CLAIM} className={svgClass}>
       <Defs p={p} />
-      <Box x={0} y={24} w={130} h={52} lines={["Project records"]} />
+      <Box x={0} y={24} w={130} h={52} dashed lines={["Project records", "(planned)"]} />
       <Box x={0} y={114} w={130} h={52} lines={["Own organisation's", "documents"]} />
       <Box x={0} y={204} w={130} h={52} dashed lines={["Other organisation's", "Public (Shared) only"]} />
 
-      <Line p={p} d="M130 50 H160" />
+      <Line p={p} d="M130 50 H160" dashed />
       <Line p={p} d="M130 140 H160" />
       <Line p={p} d="M130 230 H160" />
 

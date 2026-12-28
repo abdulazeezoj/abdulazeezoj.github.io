@@ -23,7 +23,7 @@ pdfmake.setFonts({
 const { attributes: meta, body } = fm(await readFile("content/resume.md", "utf8"));
 const tree = unified().use(remarkParse).parse(body);
 
-const MARGIN_X = 43.2;
+const MARGIN_X = 36;
 
 // Inline markdown (text, **bold**, *italic*, links) -> pdfmake text runs.
 function inline(nodes, style = {}) {
@@ -74,17 +74,17 @@ for (const node of tree.children) {
         { text: left, bold: true, width: "*" },
         { text: right, bold: true, width: "auto" },
       ],
-      margin: [0, 5, 0, 0],
+      margin: [0, 4, 0, 0],
       keepWithNext: true,
     });
   } else if (node.type === "paragraph") {
-    content.push({ text: inline(node.children), margin: [0, 2, 0, 0] });
+    content.push({ text: inline(node.children), margin: [0, 1, 0, 0] });
   } else if (node.type === "list") {
     content.push({
       ul: node.children.map((li) => ({
         text: li.children.flatMap((p) => inline(p.children)),
       })),
-      margin: [0, 2, 0, 0],
+      margin: [0, 1, 0, 0],
     });
   } else {
     throw new Error(`resume.md: unsupported markdown block "${node.type}"`);
@@ -94,13 +94,13 @@ for (const node of tree.children) {
 const doc = {
   info: { title: `${meta.name} — Resume`, author: meta.name },
   pageSize: "LETTER",
-  pageMargins: [MARGIN_X, 36, MARGIN_X, 36],
-  defaultStyle: { font: "EBGaramond", fontSize: 10, lineHeight: 1.1 },
+  pageMargins: [MARGIN_X, 28, MARGIN_X, 28],
+  defaultStyle: { font: "EBGaramond", fontSize: 10, lineHeight: 1 },
   styles: {
-    name: { fontSize: 20, bold: true, characterSpacing: 0.4 },
+    name: { fontSize: 18, bold: true, characterSpacing: 0.4 },
     headline: { fontSize: 10, bold: true, characterSpacing: 0.3, margin: [0, 1, 0, 0] },
-    contact: { fontSize: 9, margin: [0, 2, 0, 0] },
-    h2: { fontSize: 11.5, bold: true, characterSpacing: 0.4, margin: [0, 9, 0, 0] },
+    contact: { fontSize: 9, margin: [0, 1, 0, 0] },
+    h2: { fontSize: 11.5, bold: true, characterSpacing: 0.4, margin: [0, 6, 0, 0] },
   },
   content,
 };

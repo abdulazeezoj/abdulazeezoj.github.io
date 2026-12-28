@@ -1,34 +1,20 @@
-import { ArrowRight, CalendarDays } from "lucide-react";
-import { Fragment } from "react";
 import { Link } from "react-router";
 import { PostCard } from "~/components/post-card";
-import { ProjectCta } from "~/components/project-cta";
+import { Contact } from "~/components/contact";
 import { serviceIcons } from "~/components/service-icons";
 import { Testimonials } from "~/components/testimonials";
 import { Button } from "~/components/ui/button";
 import { WorkTile } from "~/components/work-tile";
-import { getPosts, getProjects } from "~/lib/content.server";
+import { getPosts, getOrderedProjects } from "~/lib/content.server";
 import { personLd, seoMeta, serviceLd, websiteLd } from "~/lib/seo";
 import { services } from "~/lib/services";
-import { booking, contactHref, site } from "~/lib/site";
+import { site } from "~/lib/site";
 import type { Route } from "./+types/home";
-
-const pipeline = ["Interface", "API", "AI", "Cloud"];
-
-const proof = [
-  { value: "5+", label: "years building AI products" },
-  {
-    value: "800+",
-    label: "consultants using SanCopilot, built by me end to end",
-  },
-  { value: "75%", label: "less research time for them" },
-];
 
 export function loader() {
   return {
-    solved: getProjects()
-      .filter((p) => p.featured && p.problem && p.solution)
-      .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
+    selected: getOrderedProjects()
+      .filter((p) => p.featured)
       .slice(0, 4),
     posts: getPosts().slice(0, 3),
   };
@@ -43,103 +29,56 @@ export const meta: Route.MetaFunction = () =>
   });
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { solved, posts } = loaderData;
+  const { selected, posts } = loaderData;
   return (
     <>
       <section
-        className="glow relative pt-6 text-center sm:pt-12"
+        className="glow relative pt-3 text-center sm:pt-12"
         aria-labelledby="intro"
       >
         <div
           className="dots absolute inset-x-0 -top-10 -z-10 h-80"
           aria-hidden="true"
         />
-        <p className="bg-background/70 text-muted-foreground mx-auto inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-sm backdrop-blur">
-          <span
-            className="size-2 rounded-full bg-emerald-500"
-            aria-hidden="true"
-          />
-          Limited availability for new projects
-        </p>
+        <p className="text-brand text-sm font-medium">{site.jobTitle}</p>
         <h1
           id="intro"
-          className="font-display mx-auto mt-6 max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+          className="font-display mx-auto mt-5 max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
         >
-          Got an <span className="text-brand">AI product</span> to build, or a
-          problem to solve?
+          Building software that solves <span className="text-brand">real problems.</span>
         </h1>
-        <p className="text-muted-foreground mx-auto mt-6 max-w-lg text-lg leading-relaxed text-pretty">
-          I design, build and launch the whole product, from the interface to
-          the AI to the cloud it runs on.
+        <p className="text-muted-foreground mx-auto mt-6 max-w-xl text-base leading-relaxed text-pretty sm:text-lg">
+          I work with businesses, startups and engineering teams to design,
+          build and deliver reliable software products, intelligent systems
+          and scalable technical solutions.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button asChild size="lg">
-            <a href={booking.intro.href}>
-              <CalendarDays /> Book a free {booking.intro.minutes}-minute intro
-            </a>
+            <Link to="/projects">Explore my work</Link>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <Link to="/projects">See what I've built</Link>
+            <Link to="#contact">Get in touch</Link>
           </Button>
         </div>
-        <p className="text-muted-foreground mt-4 text-sm">
-          or{" "}
-          <a
-            href={contactHref}
-            className="hover:text-foreground underline underline-offset-4"
-          >
-            email me about your project
-          </a>
-        </p>
-
-        <div
-          className="bg-background/70 mx-auto mt-12 flex max-w-md items-center justify-center gap-2 rounded-2xl border p-3 text-sm font-medium shadow-sm backdrop-blur sm:gap-3"
-          role="img"
-          aria-label="One engineer across the interface, the API, the AI and the cloud"
-        >
-          {pipeline.map((step, i) => (
-            <Fragment key={step}>
-              {i > 0 && (
-                <ArrowRight
-                  className="text-brand size-4 shrink-0"
-                  aria-hidden="true"
-                />
-              )}
-              <span className="bg-brand/10 text-brand rounded-lg px-3 py-1.5">
-                {step}
-              </span>
-            </Fragment>
-          ))}
-        </div>
+        <Link to="/about#resume" className="mt-4 inline-block py-2 text-sm underline underline-offset-4">
+          View résumé
+        </Link>
       </section>
 
-      <dl className="bg-muted/30 mt-14 grid divide-y rounded-2xl border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        {proof.map((p) => (
-          <div key={p.label} className="px-6 py-5 text-center">
-            <dt className="text-brand font-display text-3xl font-semibold tracking-tight tabular-nums">
-              {p.value}
-            </dt>
-            <dd className="text-muted-foreground mt-1 text-sm leading-snug">
-              {p.label}
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <section className="mt-20" aria-labelledby="solved">
-        <div className="flex items-baseline justify-between">
-          <h2 id="solved" className="text-3xl font-semibold tracking-tight">
+      <section className="mt-20" aria-labelledby="selected">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+          <h2 id="selected" className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Selected work
           </h2>
           <Link
             to="/projects"
-            className="text-muted-foreground hover:text-foreground text-sm"
+            className="text-muted-foreground hover:text-foreground py-1 text-sm underline underline-offset-4"
           >
             All projects
           </Link>
         </div>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          {solved.map((p) => (
+          {selected.map((p) => (
             <li key={p.slug}>
               <WorkTile project={p} />
             </li>
@@ -147,34 +86,25 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         </ul>
       </section>
 
-      <Testimonials />
-
       <section className="mt-20" aria-labelledby="help">
-        <div className="flex items-baseline justify-between">
-          <h2 id="help" className="text-3xl font-semibold tracking-tight">
-            How I can help
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+          <h2 id="help" className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            Capabilities
           </h2>
           <Link
             to="/services"
-            className="text-muted-foreground hover:text-foreground text-sm"
+            className="text-muted-foreground hover:text-foreground py-1 text-sm underline underline-offset-4"
           >
             All services
           </Link>
         </div>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-          {services.map((s, i) => {
+          {services.map((s) => {
             const Icon = serviceIcons[s.id];
             return (
-              <li
-                key={s.id}
-                className={
-                  i === services.length - 1 && services.length % 2 === 1
-                    ? "sm:col-span-2"
-                    : undefined
-                }
-              >
+              <li key={s.id}>
                 <Link
-                  to="/services"
+                  to={`/services#${s.id}`}
                   className="bg-muted/30 hover:border-brand/50 flex h-full items-center gap-3 rounded-xl border p-4 text-sm font-medium transition-colors"
                 >
                   <span className="bg-brand/10 text-brand flex size-9 shrink-0 items-center justify-center rounded-lg">
@@ -188,17 +118,34 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         </ul>
       </section>
 
+      <section className="mt-20" aria-labelledby="approach">
+        <h2 id="approach" className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          How I work
+        </h2>
+        <p className="text-muted-foreground mt-4 max-w-2xl leading-relaxed">
+          I start with the people doing the work. What slows them down? Which
+          decisions need human judgment? Those answers guide what I build and
+          how I test it. On SanCopilot, that meant bringing the assistant into
+          Outlook, where consultants already worked.
+        </p>
+        <Link to="/about" className="mt-3 inline-block py-2 text-sm underline underline-offset-4">
+          About me
+        </Link>
+      </section>
+
+      <Testimonials />
+
       {posts.length > 0 && (
         <section className="mt-20" aria-labelledby="writing">
-          <div className="flex items-baseline justify-between">
-            <h2 id="writing" className="text-3xl font-semibold tracking-tight">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <h2 id="writing" className="text-2xl font-semibold tracking-tight sm:text-3xl">
               Writing
             </h2>
             <Link
               to="/blog"
-              className="text-muted-foreground hover:text-foreground text-sm"
+              className="text-muted-foreground hover:text-foreground py-1 text-sm underline underline-offset-4"
             >
-              All posts
+              All writing
             </Link>
           </div>
           <div className="divide-border mt-4 divide-y">
@@ -209,7 +156,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         </section>
       )}
 
-      <ProjectCta next={null} />
+      <Contact />
     </>
   );
 }

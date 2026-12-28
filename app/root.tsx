@@ -9,12 +9,14 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import geistMono from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
 import { NotFound } from "~/components/not-found";
 import { SiteFooter } from "~/components/site-footer";
 import { SiteHeader } from "~/components/site-header";
 import { site } from "~/lib/site";
 
 export const links: Route.LinksFunction = () => [
+  { rel: "preload", as: "font", href: geistMono, type: "font/woff2", crossOrigin: "anonymous" },
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
   { rel: "alternate", type: "application/rss+xml", title: site.name, href: "/rss.xml" },
 ];
@@ -31,7 +33,7 @@ export const meta: Route.MetaFunction = () => [
 ];
 
 // Runs before first paint so a dark-mode visitor never sees a white flash.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem("theme");document.documentElement.classList.toggle("dark",t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))}catch(e){}`;
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -51,7 +53,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="mx-auto max-w-3xl px-4 pt-12 sm:pt-16 print:max-w-none print:px-0 print:pt-0">
+        <main id="main" tabIndex={-1} className="mx-auto max-w-3xl px-4 pt-12 sm:pt-16 print:max-w-none print:px-0 print:pt-0">
           {children}
         </main>
         <SiteFooter />

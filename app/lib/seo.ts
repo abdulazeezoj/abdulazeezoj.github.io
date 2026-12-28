@@ -20,11 +20,16 @@ export const personLd = {
   image: `${site.url}/og.png`,
   address: {
     "@type": "PostalAddress",
-    addressLocality: site.location.city,
     addressCountry: site.location.country,
   },
-  sameAs: [site.github, site.linkedin],
+  sameAs: [site.github, site.linkedin, site.x],
   knowsAbout: [
+    "Software engineering",
+    "Product development",
+    "Systems architecture",
+    "Backend engineering",
+    "Applied machine learning",
+    "Cloud infrastructure",
     "Retrieval-augmented generation",
     "AI agents",
     "Large language models",
@@ -32,6 +37,8 @@ export const personLd = {
     "Python",
     "FastAPI",
     "AWS",
+    "Azure",
+    "Google Cloud",
     "Terraform",
     "Multi-tenant access control",
   ],
@@ -52,7 +59,7 @@ export const serviceLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": serviceId,
-  name: `${site.name} — AI engineering`,
+  name: `${site.name} — Software and AI engineering`,
   url: absoluteUrl("/services"),
   description: site.description,
   founder: { "@id": personId },
@@ -61,7 +68,7 @@ export const serviceLd = {
   address: personLd.address,
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "AI engineering services",
+    name: "Software and AI engineering services",
     itemListElement: services.map((s) => ({
       "@type": "Offer",
       itemOffered: { "@type": "Service", name: s.name, description: s.description },
@@ -104,13 +111,12 @@ export function seoMeta({ title, description, path, type = "website", jsonLd = [
     { property: "og:url", content: url },
     { property: "og:image", content: imageUrl },
     { property: "og:image:alt", content: imageAlt },
+    { name: "twitter:creator", content: `@${site.handle}` },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
-    ...(image ? [
-      { name: "twitter:image", content: imageUrl },
-      { name: "twitter:image:alt", content: imageAlt },
-    ] : []),
+    { name: "twitter:image", content: imageUrl },
+    { name: "twitter:image:alt", content: imageAlt },
     ...jsonLd.map((json) => ({ "script:ld+json": json })),
   ];
 }

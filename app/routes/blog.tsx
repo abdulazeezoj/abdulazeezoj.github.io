@@ -9,17 +9,17 @@ export function loader() {
 
 export const meta: Route.MetaFunction = () =>
   seoMeta({
-    title: "Blog — Abdulazeez Jimoh",
-    description: "Notes on building AI software, and what I learn along the way.",
+    title: "Writing — Abdulazeez Jimoh",
+    description: "Articles and notes on software engineering, product decisions, applied AI and the lessons behind my projects.",
     path: "/blog",
   });
 
 export default function Blog({ loaderData }: Route.ComponentProps) {
   return (
     <>
-      <h1 className="font-display text-4xl font-medium tracking-tight">Blog</h1>
+      <h1 className="font-display text-4xl font-medium tracking-tight">Writing</h1>
       <p className="text-muted-foreground mt-3 max-w-xl">
-        Notes on building software, and what I learn along the way.{" "}
+        I write about engineering decisions, experiments and what I learn from building products.{" "}
         <a className="text-brand underline underline-offset-4" href="/rss.xml">
           RSS
         </a>

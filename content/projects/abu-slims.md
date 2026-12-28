@@ -1,24 +1,27 @@
 ---
 title: "SLIMS"
-summary: "A web platform that replaces handwritten SIWES internship logbooks with a verifiable digital workflow at Ahmadu Bello University."
+summary: "A web application for recording and reviewing student internships, with supervisor feedback and printable logbooks."
 year: 2026
-kind: public
-tags: ["Web & mobile", Education]
+kind: case-study
+category: product
+industry: "Education"
+status: "Student logbook application"
+tags: ["Full-stack engineering","Backend & data systems"]
 stack: [Next.js, React, Prisma, Better Auth, BullMQ, Tailwind CSS, shadcn/ui]
 role: Author
 featured: false
-repo: https://github.com/abdulazeezoj/abu-slims
+order: 10
 ---
 
-SIWES (the Students' Industrial Work Experience Scheme) requires 24 weeks of industrial training, recorded in a handwritten logbook that supervisors then sign. SLIMS digitises the whole process.
+SIWES (the Students' Industrial Work Experience Scheme) requires 24 weeks of industrial training, recorded in a handwritten logbook that supervisors then sign. I built SLIMS to give students, supervisors and the SIWES unit a shared record of the work and its reviews.
 
 ## Who it serves
 
 - **Students** record daily activities, attach diagrams, and generate a print-ready physical logbook on demand.
 - **Industry supervisors** give feedback through an email link, with no account to create.
 - **School supervisors** follow progress remotely, and every review is timestamped and kept permanently.
-- **The SIWES unit** gets a central, searchable record of all training activity and less paperwork, while keeping the compliance trail.
+- **The SIWES unit** can search training records and trace the reviews behind each entry.
 
 ## Under the hood
 
-A Next.js and React application with Prisma for data, Better Auth for sign-in, BullMQ for background jobs such as document export and cleanup, and a shadcn/ui interface. The repo includes a written product idea, feature list, database schema and architecture document.
+I built the web interface in Next.js and React, used Prisma for data and Better Auth for sign-in, and moved document export and cleanup into BullMQ background jobs so the user can continue working. I documented the product idea, feature list, database schema and architecture.

@@ -1,17 +1,9 @@
-import {
-  Bot,
-  Cloud,
-  Layers,
-  ScanEye,
-  SearchCheck,
-  type LucideIcon,
-} from "lucide-react";
+import { Bot, Cloud, Layers, MessagesSquare, type LucideIcon } from "lucide-react";
+import type { services } from "~/lib/services";
 
-/** Icon for each service id in lib/services.ts. */
-export const serviceIcons: Record<string, LucideIcon> = {
-  "ai-products": Layers,
-  "knowledge-assistants": SearchCheck,
-  "ai-agents": Bot,
-  "computer-vision": ScanEye,
-  "cloud-delivery": Cloud,
+export const serviceIcons: Record<(typeof services)[number]["id"], LucideIcon> = {
+  software: Layers,
+  ai: Bot,
+  cloud: Cloud,
+  consulting: MessagesSquare,
 };

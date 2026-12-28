@@ -1,13 +1,11 @@
-import { ArrowUpRight, CalendarDays, ChevronDown, Layers } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { serviceIcons } from "~/components/service-icons";
 import { Link } from "react-router";
-import { ProjectCta } from "~/components/project-cta";
-import { Button } from "~/components/ui/button";
+import { Contact } from "~/components/contact";
 import { getProjects } from "~/lib/content.server";
 import { faqLd, personLd, seoMeta, serviceLd } from "~/lib/seo";
 import { faqs, services } from "~/lib/services";
-import { booking } from "~/lib/site";
-import { cn } from "~/lib/utils";
+import { site } from "~/lib/site";
 import type { Route } from "./+types/services";
 
 export function loader() {
@@ -24,62 +22,35 @@ export function loader() {
 
 export const meta: Route.MetaFunction = () =>
   seoMeta({
-    title: "AI Product Engineering Services — Abdulazeez Jimoh",
+    title: `Software and AI engineering services | ${site.name}`,
     description:
-      "Hire a freelance full-stack AI engineer to build your AI product end to end: interface, API, RAG assistants, agents, computer vision, and AWS delivery with Terraform and CI/CD.",
+      "Software development, applied AI, cloud engineering and technical consulting for startups, businesses and engineering teams.",
     path: "/services",
     jsonLd: [serviceLd, personLd, faqLd],
   });
-
-const steps = [
-  {
-    title: "Intro call",
-    detail: `${booking.intro.minutes} minutes to hear what you're working on and see if I'm the right fit.`,
-  },
-  {
-    title: "Discovery call",
-    detail: `${booking.discovery.minutes} minutes on the problem, the data and systems involved, and a sensible first version.`,
-  },
-  {
-    title: "Build",
-    detail:
-      "A fixed-scope pilot or ongoing contract work, shipped to production on AWS.",
-  },
-];
 
 export default function Services({ loaderData }: Route.ComponentProps) {
   return (
     <article>
       <header className="glow">
-        <p className="text-brand mb-4 text-sm font-medium">Services</p>
         <h1 className="font-display text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-          AI products, built end to end
+          Software and AI engineering services
         </h1>
-        <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed text-pretty">
-          I build AI products that work in production, from the first
-          conversation to live on AWS, and I build the whole product: interface,
-          API, AI and infrastructure. Remote contract work, from a fixed-scope
-          pilot to ongoing engineering.
-        </p>
-        <p className="text-muted-foreground mt-3 max-w-xl leading-relaxed text-pretty">
-          I have been building machine-learning systems since 2021, before the
-          LLM boom, so I know where a model earns its place and where plain
-          rules are safer.
+        <p className="text-muted-foreground mt-6 max-w-2xl text-lg leading-relaxed text-pretty">
+          I work with teams that need to build a product, improve an existing
+          system or decide what to build next. We can work together on a
+          fixed scope, a longer contract or as part of your engineering team.
         </p>
       </header>
 
       <ul className="mt-14 grid gap-4 sm:grid-cols-2">
-        {loaderData.services.map((s, i) => {
-          const Icon = serviceIcons[s.id] ?? Layers;
+        {loaderData.services.map((s) => {
+          const Icon = serviceIcons[s.id];
           return (
             <li
               key={s.id}
-              className={cn(
-                "bg-muted/30 hover:border-brand/50 flex flex-col rounded-2xl border p-6 transition-colors",
-                i === loaderData.services.length - 1 &&
-                  loaderData.services.length % 2 === 1 &&
-                  "sm:col-span-2",
-              )}
+              id={s.id}
+              className="bg-muted/30 flex min-w-0 flex-col rounded-2xl border p-5 sm:p-6"
             >
               <h2 className="flex items-start gap-3 text-xl leading-snug font-semibold tracking-tight">
                 <Icon className="text-brand mt-0.5 size-5 shrink-0" aria-hidden="true" />
@@ -97,7 +68,7 @@ export default function Services({ loaderData }: Route.ComponentProps) {
                     <li key={e.slug}>
                       <Link
                         to={`/projects/${e.slug}`}
-                        className="bg-background hover:border-brand hover:text-brand inline-flex items-center gap-1 rounded-full border px-3 py-1 text-sm transition-colors"
+                        className="bg-background hover:border-brand hover:text-brand inline-flex items-center gap-1 rounded-full border px-3 py-2 text-sm transition-colors"
                       >
                         {e.title}
                         <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -110,32 +81,6 @@ export default function Services({ loaderData }: Route.ComponentProps) {
           );
         })}
       </ul>
-
-      <section className="mt-20" aria-labelledby="how">
-        <h2 id="how" className="text-3xl font-semibold tracking-tight">
-          How we'd work together
-        </h2>
-        <ol className="mt-6 grid gap-4 sm:grid-cols-3">
-          {steps.map((s, i) => (
-            <li key={s.title} className="bg-muted/40 rounded-xl border p-5">
-              <span className="text-brand font-mono text-xs tabular-nums">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-2 font-medium">{s.title}</h3>
-              <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
-                {s.detail}
-              </p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-6">
-          <Button asChild>
-            <a href={booking.intro.href}>
-              <CalendarDays /> Book a free {booking.intro.minutes}-minute intro
-            </a>
-          </Button>
-        </div>
-      </section>
 
       <section className="mt-20" aria-labelledby="faq">
         <h2 id="faq" className="text-3xl font-semibold tracking-tight">
@@ -162,7 +107,7 @@ export default function Services({ loaderData }: Route.ComponentProps) {
         </div>
       </section>
 
-      <ProjectCta next={null} />
+      <Contact />
     </article>
   );
 }

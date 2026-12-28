@@ -1,4 +1,4 @@
-import { getPosts, getProjects } from "~/lib/content.server";
+import { getPosts, getOrderedProjects } from "~/lib/content.server";
 import { absoluteUrl } from "~/lib/seo";
 
 export function loader() {
@@ -8,7 +8,7 @@ export function loader() {
     { path: "/about" },
     { path: "/projects" },
     { path: "/blog" },
-    ...getProjects().map((p) => ({ path: `/projects/${p.slug}` })),
+    ...getOrderedProjects().map((p) => ({ path: `/projects/${p.slug}` })),
     ...getPosts().map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.date })),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>

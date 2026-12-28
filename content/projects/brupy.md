@@ -1,17 +1,22 @@
 ---
 title: "brupy"
-summary: "A CLI that scaffolds FastAPI and Flask projects from a short wizard, including database, migrations and a background worker."
+summary: "A Python CLI that generates FastAPI and Flask projects with consistent conventions for databases, migrations, background jobs and testing."
 year: 2026
 kind: public
-tags: [Developer tools]
+category: open-source
+industry: "Developer experience"
+status: "Published on PyPI"
+tags: ["Developer tools","Backend & data systems"]
 stack: [Python, uv, FastAPI, Flask, Jinja2, HTMX]
 role: Author
 featured: false
+order: 8
 repo: https://github.com/abdulazeezoj/brupy
 demo: https://abdulazeezoj.github.io/brupy/
+demoLabel: "Documentation"
 ---
 
-`brupy` strikes a spark and gives you a running project. Python's web frameworks are unopinionated, so every new project begins with the same hour of boilerplate. Run one command, answer a short wizard, and you have a project that starts.
+I built `brupy` because I kept making the same decisions whenever I started a Python web project. Where should the database connection live? How should I run migrations and background jobs? I wanted a consistent starting point that I could use interactively or reproduce in CI.
 
 ```bash
 uvx brupy
@@ -30,4 +35,6 @@ Every prompt has a matching flag, so the same command runs non-interactively in 
 
 - **One opinionated layout.** Fixed entrypoints, one file per resource, shared infrastructure under `core/`, borrowed from Next.js, so every generated project looks familiar.
 - **Ready for AI coding agents.** Generated projects include `AGENTS.md` and a catalogue of library-specific agent skills for exactly the stack that was chosen, and a `brupy` skill that teaches an agent to drive the CLI.
-- **Tested and documented.** CI, a documentation site, and a changelog; published on PyPI.
+- **Tested and documented.** The project has automated tests, CI, a documentation site and a changelog. I published the CLI on [PyPI](https://pypi.org/project/brupy/).
+
+I wrote about [designing brupy for humans and coding agents](/blog/designing-brupy/) and why I made those choices.

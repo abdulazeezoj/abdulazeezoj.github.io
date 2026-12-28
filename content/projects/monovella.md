@@ -1,19 +1,21 @@
 ---
 title: "Monovella"
-summary: "A pre-launch women's health platform connecting cycle tracking, specialist consultations and laboratory results in one patient-owned care plan."
+summary: "A women’s health MVP that connects cycle tracking, specialist consultations and lab results in a patient-owned care plan."
 year: 2026
 kind: case-study
-tags: [Health, "Web", Security]
+category: product
+industry: "HealthTech"
+status: "Pre-launch MVP"
+tags: ["Full-stack engineering","Backend & data systems","Security & access control"]
 stack: [Python, FastAPI, TypeScript, React Router, PostgreSQL, Redis, Docker]
 role: CTO
 featured: true
-order: 5
-placeholder: false
+order: 3
 problem: "Patients need continuity between everyday health tracking, specialist consultations and laboratory results instead of disconnected records."
-solution: "A connected-care web application with a FastAPI backend, FHIR-aligned clinical records, verified providers and protected care workflows."
+solution: "I led the development of a web app that keeps consultations, prescriptions and lab results together in a patient-owned care plan."
 ---
 
-Monovella is a women's health product for Nigeria. As CTO, I led the technical development of its MVP, from product architecture and full-stack implementation to deployment and testing.
+Monovella is a women's health product for Nigeria. As co-founder and CTO, I led the technical development of its MVP, from product architecture and full-stack implementation to deployment and testing.
 
 ## The problem
 
@@ -30,4 +32,4 @@ Health tracking, consultations and laboratory testing often happen in separate s
 
 ## Status
 
-The MVP was built and deployed to staging and production for testing and launch preparation. Public launch and adoption had not been completed during my involvement.
+We deployed the MVP to staging and production environments for testing and launch preparation. It was still pre-launch when my involvement ended.

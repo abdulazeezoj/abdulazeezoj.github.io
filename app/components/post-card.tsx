@@ -12,6 +12,7 @@ export function PostCard({ post, as: Heading = "h3" }: { post: PostMeta; as?: "h
         <div className="text-muted-foreground text-sm">
           <time dateTime={post.date}>{formatDate(post.date)}</time>
           {" · "}
+          {post.format === "note" && "Short note · "}
           {post.readingMinutes} min read
         </div>
         <Heading className="group-hover:text-brand mt-1 font-medium tracking-tight">{post.title}</Heading>

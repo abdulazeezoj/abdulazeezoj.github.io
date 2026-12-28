@@ -11,10 +11,10 @@ export function Testimonials() {
   if (testimonials.length === 0) return null;
   return (
     <section className="mt-20" aria-labelledby="said">
-      <h2 id="said" className="text-3xl font-semibold tracking-tight">
+      <h2 id="said" className="text-2xl font-semibold tracking-tight sm:text-3xl">
         What colleagues say
       </h2>
-      <ul className="mt-6 grid gap-4">
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
         {testimonials.map((t) => (
           <li key={t.name}>
             <figure className="flex h-full flex-col rounded-2xl border p-5">
@@ -36,7 +36,7 @@ export function Testimonials() {
                 <p>{t.quote}</p>
               </blockquote>
               <details className="group mt-3 text-sm">
-                <summary className="text-muted-foreground hover:text-foreground w-fit cursor-pointer list-none underline underline-offset-4 marker:hidden [&::-webkit-details-marker]:hidden">
+                <summary className="text-muted-foreground hover:text-foreground w-fit cursor-pointer py-1.5 list-none underline underline-offset-4 marker:hidden [&::-webkit-details-marker]:hidden">
                   <span className="group-open:hidden">Read full</span>
                   <span className="hidden group-open:inline">Show less</span>
                 </summary>

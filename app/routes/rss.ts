@@ -1,3 +1,4 @@
+import { absoluteUrl } from "~/lib/seo";
 import { getPosts } from "~/lib/content.server";
 import { site } from "~/lib/site";
 
@@ -9,8 +10,8 @@ export function loader() {
     .map(
       (p) => `    <item>
       <title>${esc(p.title)}</title>
-      <link>${site.url}/blog/${p.slug}</link>
-      <guid>${site.url}/blog/${p.slug}</guid>
+      <link>${absoluteUrl(`/blog/${p.slug}`)}</link>
+      <guid>${absoluteUrl(`/blog/${p.slug}`)}</guid>
       <pubDate>${new Date(`${p.date}T00:00:00Z`).toUTCString()}</pubDate>
       <description>${esc(p.summary)}</description>
     </item>`,
@@ -19,8 +20,8 @@ export function loader() {
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>${esc(site.name)}</title>
-    <link>${site.url}</link>
+    <title>${esc(site.name)} | Writing</title>
+    <link>${absoluteUrl("/blog")}</link>
     <description>${esc(site.description)}</description>
 ${items}
   </channel>
