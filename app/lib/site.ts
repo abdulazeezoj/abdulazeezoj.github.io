@@ -1,21 +1,27 @@
+const name = "Abdulazeez Jimoh";
+const jobTitle = "Full-Stack Software & AI Engineer";
+
 export const site = {
-  name: "Abdulazeez Jimoh",
+  name,
   handle: "abdulazeezoj",
-  jobTitle: "Full-stack AI engineer",
-  title: "Abdulazeez Jimoh — Freelance Full-Stack AI Engineer",
+  jobTitle,
+  title: `${name} | ${jobTitle}`,
   description:
-    "Freelance full-stack AI engineer. I build AI products end to end: the interface, the API, the AI (RAG assistants, agents, computer vision) and the AWS infrastructure. Open to select remote contract projects.",
+    "I build reliable software and intelligent systems that solve real-world problems. Explore my work in product engineering, backend systems, applied AI and cloud infrastructure.",
   url: "https://abdulazeezoj.github.io",
   email: "abdulazeezojimoh@gmail.com",
   github: "https://github.com/abdulazeezoj",
   linkedin: "https://linkedin.com/in/abdulazeez-oj",
-  location: { city: "Abeokuta", country: "NG", label: "Abeokuta, Nigeria" },
+  x: "https://x.com/abdulazeezoj",
+  location: { country: "NG", label: "Nigeria (UTC+1)" },
+  resume: "/Abdulazeez-Jimoh-Resume.pdf",
 } as const;
 
-/** Cal.com booking links. The slugs are the event types in the Cal.com account. */
+/** Cal.com event types. */
 export const booking = {
   intro: { label: "Intro call", minutes: 15, href: "https://cal.com/abdulazeezoj/intro-call" },
   discovery: { label: "Project discovery call", minutes: 30, href: "https://cal.com/abdulazeezoj/project-discovery-call" },
 } as const;
 
-export const contactHref = `mailto:${site.email}?subject=${encodeURIComponent("Project enquiry")}`;
+export const contactHref = `mailto:${site.email}`;
+export const recruitmentHref = `${contactHref}?subject=${encodeURIComponent("Engineering role enquiry")}`;

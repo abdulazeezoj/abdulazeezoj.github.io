@@ -3,6 +3,7 @@ import type { Route } from "./+types/not-found";
 
 export const meta: Route.MetaFunction = () => [
   { title: "Page not found — Abdulazeez Jimoh" },
+  { name: "description", content: "This page could not be found. Return to Abdulazeez Jimoh’s portfolio." },
   { name: "robots", content: "noindex" },
 ];
 

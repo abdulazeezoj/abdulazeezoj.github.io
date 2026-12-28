@@ -1,35 +1,37 @@
 ---
 title: "RetroRehab"
-summary: "A browser-based rehabilitation platform that tracks body movement in real time through an ordinary camera, with no wearable sensors."
+summary: "A browser-based rehabilitation platform that uses a camera to track movement and control games in real time."
 kind: case-study
-tags: [AI, Computer vision, Health]
+category: professional
+industry: "HealthTech"
+status: "Deployed on AWS"
+tags: ["Full-stack engineering","Applied AI","Computer vision","Cloud & DevOps"]
 stack: [MediaPipe, AWS EC2, Application Load Balancer]
 role: AI engineer (Omdena)
 results:
   - { value: "<100 ms", label: "latency (reported)" }
   - { value: "60%", label: "better patient adherence (reported)" }
 featured: true
-order: 2
+order: 4
 image: /screenshots/retrorehab.webp
-imageAlt: "RetroRehab's Kangaroo game: the player's webcam image with a kangaroo that follows their movement, a star to collect, and a timer and star score at the top"
+imageAlt: "A still from RetroRehab’s Kangaroo game showing the player behind the game graphics, a kangaroo, a star, a timer and the score."
 problem: "Tracking rehabilitation movement meant wearable sensors."
-solution: "A browser-based platform that tracks body movement in real time through an ordinary camera."
+solution: "At Omdena, I worked on the browser interface and real-time movement tracking for RetroRehab."
 demo: https://games.retrorehab.io
 ---
 
-RetroRehab is a browser-based rehabilitation platform built during my time at Omdena. Patients move, a camera watches, and the game responds. You can try the product at [games.retrorehab.io](https://games.retrorehab.io).
+I worked on RetroRehab as an AI engineer at Omdena. My role covered the browser interface, movement tracking and deployment.
 
 ## The problem
 
-Rehabilitation depends on patients repeating exercises correctly and consistently. Measuring movement usually means wearable sensors, which cost around $300 per patient, and exercises that feel like chores are the ones people stop doing.
+The challenge was to make the game respond to movement in real time using an ordinary camera.
 
-## What I built
+## My contribution
 
-- **Body tracking from a normal camera.** Real-time pose tracking with MediaPipe replaces the wearable sensors entirely.
-- **Low latency.** The tracking-to-game loop runs in under 100 ms, which is what makes movement-controlled games feel responsive rather than laggy.
-- **Games as the interface.** I built the browser front end as well as the tracking, so the tracked movement drives the game and the exercise is the play.
-- **Deployment.** Hosted on AWS EC2 behind an Application Load Balancer.
+I used MediaPipe to track body movements from a camera and connected the tracking to the browser game. In the Kangaroo game, the player’s movement controls the kangaroo as it collects stars.
 
-## Results
+I deployed the application on AWS EC2 behind an Application Load Balancer.
 
-Reported figures: under 100 ms latency, and a 60% improvement in patient adherence.
+## Reported results
+
+The project reported latency below 100 ms and a 60% improvement in patient adherence. The available figures don’t specify the comparison group or measurement period.

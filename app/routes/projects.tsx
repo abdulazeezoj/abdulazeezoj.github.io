@@ -13,7 +13,7 @@ export const meta: Route.MetaFunction = () =>
   seoMeta({
     title: "Projects — Abdulazeez Jimoh",
     description:
-      "AI engineering case studies: RAG assistants, access-controlled document search, computer vision and cloud delivery, plus open-source projects.",
+      "Explore software products, backend systems, applied AI, cloud engineering, open-source tools and research by Abdulazeez Jimoh.",
     path: "/projects",
   });
 
@@ -32,7 +32,7 @@ function Chip({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "rounded-full border px-3.5 py-1 text-sm transition-colors",
+        "rounded-full border px-3.5 py-1.5 text-sm transition-colors",
         active
           ? "bg-foreground text-background border-foreground"
           : "hover:border-brand hover:text-brand",
@@ -46,59 +46,81 @@ function Chip({
 export default function Projects({ loaderData }: Route.ComponentProps) {
   const { projects } = loaderData;
   const tags = [...new Set(projects.flatMap((p) => p.tags))].sort();
-  const [tag, setTag] = useState<string | null>(null);
+  const [tag, setTag] = useState("");
+  const filters = [
+    { value: "", label: "All", count: projects.length },
+    ...tags.map((value) => ({
+      value,
+      label: value,
+      count: projects.filter((p) => p.tags.includes(value)).length,
+    })),
+  ];
   const shown = tag ? projects.filter((p) => p.tags.includes(tag)) : projects;
   const groups = [
-    {
-      title: "Client and product work",
-      items: shown.filter((p) => p.kind === "case-study"),
-    },
-    {
-      title: "Open source and personal projects",
-      items: shown.filter((p) => p.kind === "public"),
-    },
-  ].filter((g) => g.items.length > 0);
+    { title: "Selected work", id: "selected" },
+    { title: "Professional and client work", id: "professional" },
+    { title: "Product engineering", id: "product" },
+    { title: "Open source", id: "open-source" },
+    { title: "Research and education", id: "research" },
+    { title: "Personal projects", id: "personal" },
+  ]
+    .map((group) => ({
+      ...group,
+      items: shown.filter((p) => (p.featured ? "selected" : p.category) === group.id),
+    }))
+    .filter((group) => group.items.length > 0);
 
   return (
     <>
       <div className="glow">
-        <p className="text-brand mb-4 text-sm font-medium">Projects</p>
         <h1 className="font-display text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-          Selected work
+          Projects
         </h1>
-        <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed text-pretty">
-          Client and product work is written up as case studies: the problem,
-          what I built and how. Open-source projects link to their code.
+        <p className="text-muted-foreground mt-4 max-w-xl text-base leading-relaxed text-pretty sm:mt-6 sm:text-lg">
+          Explore the problems I worked on, the decisions I made and what
+          each project delivered.
         </p>
       </div>
 
+      <label className="mt-5 block text-sm font-medium md:hidden">
+        Filter by capability
+        <select
+          value={tag}
+          onChange={(event) => setTag(event.target.value)}
+          className="bg-background text-foreground focus-visible:ring-ring mt-2 block min-h-11 w-full rounded-xl border px-3 focus-visible:ring-2"
+        >
+          {filters.map(({ value, label, count }) => (
+            <option key={value} value={value}>
+              {label} ({count})
+            </option>
+          ))}
+        </select>
+      </label>
+
       <div
-        className="mt-8 flex flex-wrap gap-2"
+        className="mt-8 hidden flex-wrap gap-2 md:flex"
         role="group"
-        aria-label="Filter by tag"
+        aria-label="Filter by capability"
       >
-        <Chip active={tag === null} onClick={() => setTag(null)}>
-          All <sup className="opacity-60">{projects.length}</sup>
-        </Chip>
-        {tags.map((t) => (
-          <Chip key={t} active={tag === t} onClick={() => setTag(t)}>
-            {t}{" "}
-            <sup className="opacity-60">
-              {projects.filter((p) => p.tags.includes(t)).length}
-            </sup>
+        {filters.map(({ value, label, count }) => (
+          <Chip key={value} active={tag === value} onClick={() => setTag(value)}>
+            {label} <sup className="opacity-60">{count}</sup>
           </Chip>
         ))}
       </div>
 
-      <div aria-live="polite">
+      <p role="status" className="sr-only">
+        {shown.length} {shown.length === 1 ? "project" : "projects"} shown
+      </p>
+      <div>
         {groups.map((g) => (
           <section
             key={g.title}
-            className="mt-12"
-            aria-labelledby={`g-${g.title}`}
+            className="mt-8 md:mt-12"
+            aria-labelledby={`g-${g.id}`}
           >
             <h2
-              id={`g-${g.title}`}
+              id={`g-${g.id}`}
               className="font-display text-2xl font-medium tracking-tight"
             >
               {g.title}

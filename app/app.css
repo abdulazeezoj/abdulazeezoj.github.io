@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("./");
 @import "@fontsource-variable/geist-mono";
 @import "@fontsource/eb-garamond/latin-400.css";
 @import "@fontsource/eb-garamond/latin-400-italic.css";
@@ -89,17 +89,22 @@
     @apply border-border outline-ring/50;
   }
   html {
+    scroll-padding-top: 4rem;
     scroll-behavior: smooth;
     color-scheme: light;
   }
   html.dark {
     color-scheme: dark;
   }
+  a, button, summary {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring;
+  }
   p,
   li {
     text-wrap: pretty;
   }
   body {
+    overflow-x: clip;
     @apply bg-background text-foreground font-sans antialiased;
   }
   h1,
@@ -108,6 +113,10 @@
     letter-spacing: -0.02em;
   }
   @media (prefers-reduced-motion: reduce) {
+    [data-slot="sheet-content"], [data-slot="sheet-overlay"], [data-slot="dropdown-menu-content"] {
+      animation: none;
+      transition: none;
+    }
     html {
       scroll-behavior: auto;
     }
@@ -229,6 +238,8 @@ code[data-theme*=" "] span {
   font-size: 0.9em;
 }
 .resume a {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
   text-underline-offset: 3px;
 }
 .resume-body h2 {
@@ -296,12 +307,12 @@ code[data-theme*=" "] span {
   }
   .resume {
     font-size: 1rem;
-    line-height: 1.35;
+    line-height: 1.2;
   }
   .resume-body h2 {
-    margin-top: 0.9rem;
+    margin-top: 0.4rem;
   }
   .resume-body h3 {
-    margin-top: 0.55rem;
+    margin-top: 0.35rem;
   }
 }

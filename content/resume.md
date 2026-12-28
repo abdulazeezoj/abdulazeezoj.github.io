@@ -1,7 +1,7 @@
 ---
 name: "Abdulazeez Jimoh"
-headline: "Full-Stack AI Engineer"
-location: "Abeokuta, Nigeria"
+headline: "Full-Stack Software & AI Engineer"
+location: "Nigeria (UTC+1)"
 email: "abdulazeezojimoh@gmail.com"
 linkedin: "linkedin.com/in/abdulazeez-oj"
 github: "github.com/abdulazeezoj"

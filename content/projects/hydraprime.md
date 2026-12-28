@@ -1,15 +1,19 @@
 ---
 title: "Hydraprime CLI"
-summary: "A local trading lab: store candles, backtest strategy and risk combinations, and carefully validate demo and live execution."
+summary: "A local CLI for testing trading strategies against historical data and checking execution in a demo environment."
 year: 2026
 kind: case-study
-tags: [Developer tools]
+category: personal
+industry: "Developer tooling"
+status: "Personal experiment"
+tags: ["Developer tools","Backend & data systems"]
 stack: [TypeScript, Node.js, Prisma, Vitest]
 role: Author
 featured: false
+order: 15
 ---
 
-Hydraprime is a command-line tool for experimenting with trading strategies on your own machine. It is development tooling, not investment advice or an unattended trading platform.
+I built Hydraprime as a personal development tool to test how a change in a strategy or its risk rules affects a simulated run. I wanted to repeat experiments locally and keep testing separate from live execution.
 
 ## What it does
 
@@ -22,4 +26,4 @@ Hydraprime is a command-line tool for experimenting with trading strategies on y
 
 - **Guided and resumable.** `setup` advances one missing prerequisite at a time and never starts a trader or places an order; `status` is read-only and says what to do next.
 - **Safety first.** Everything that could move money is explicit, and dry runs and demo validation come before live execution.
-- **Scriptable.** Commands support `--json` output so they can be used in automation.
+- **Scriptable.** Commands support `--json` output so they can be used in automation. I used Vitest for automated tests. The project is a local experiment with no claims about trading performance.

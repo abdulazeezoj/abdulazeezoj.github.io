@@ -5,6 +5,7 @@ date: 2026-12-27
 tags: [machine-learning, evaluation, sumo]
 cover:
   path: "/blog/maihanya-transformer-vs-rules.jpg"
+  mobile: "/blog/maihanya-transformer-vs-rules-small.webp"
   alt: "Illustration of a four-way junction with a few cars waiting at traffic lights."
 ---
 

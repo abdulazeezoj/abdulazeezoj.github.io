@@ -2,7 +2,6 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import { data, Link } from "react-router";
 import { ProjectCta } from "~/components/project-cta";
 import { Screenshot } from "~/components/screenshot";
-import { Badge } from "~/components/ui/badge";
 import { GithubIcon } from "~/components/github-icon";
 import { Button } from "~/components/ui/button";
 import { getProject } from "~/lib/content.server";
@@ -29,7 +28,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) =>
             name: loaderData.meta.title,
             description: loaderData.meta.summary,
             url: absoluteUrl(`/projects/${loaderData.meta.slug}`),
-            author: { "@id": personId },
+            contributor: { "@id": personId },
             ...(loaderData.meta.year && {
               dateCreated: String(loaderData.meta.year),
             }),
@@ -47,12 +46,12 @@ export default function Project({ loaderData }: Route.ComponentProps) {
     <article>
       <Link
         to="/projects"
-        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
+        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 py-1 text-sm"
       >
         <ArrowLeft className="size-4" /> All projects
       </Link>
       <p className="text-brand mt-8 text-sm font-medium">
-        {meta.kind === "public" ? "Open-source project" : "Case study"}
+        {meta.industry ?? (meta.kind === "public" ? "Open-source project" : "Case study")}
       </p>
       <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
         {meta.title}
@@ -73,7 +72,7 @@ export default function Project({ loaderData }: Route.ComponentProps) {
           {meta.demo && (
             <Button asChild variant="outline">
               <a href={meta.demo}>
-                <ExternalLink /> Live demo
+                <ExternalLink /> {meta.demoLabel ?? "Live demo"}
               </a>
             </Button>
           )}
@@ -114,12 +113,10 @@ export default function Project({ loaderData }: Route.ComponentProps) {
         )}
         <div>
           <dt className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-            Code
+            Status
           </dt>
           <dd className="mt-1">
-            {meta.kind === "public"
-              ? "Open source"
-              : "Private, case study only"}
+            {meta.status ?? (meta.kind === "public" ? "Open source" : "Case study")}
           </dd>
         </div>
         {meta.stack.length > 0 && (
@@ -127,13 +124,7 @@ export default function Project({ loaderData }: Route.ComponentProps) {
             <dt className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
               Stack
             </dt>
-            <dd className="mt-2 flex flex-wrap gap-1.5">
-              {meta.stack.map((s) => (
-                <Badge key={s} variant="secondary">
-                  {s}
-                </Badge>
-              ))}
-            </dd>
+            <dd className="mt-2 leading-relaxed">{meta.stack.join(", ")}</dd>
           </div>
         )}
       </dl>

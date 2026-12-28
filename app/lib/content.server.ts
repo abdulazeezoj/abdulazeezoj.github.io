@@ -1,6 +1,7 @@
 // Build-time only: reads the markdown in /content, validates frontmatter and
 // renders markdown to HTML. Imported by route loaders, which run during prerender.
 import { existsSync } from "node:fs";
+import { site } from "~/lib/site";
 import { diagramNames } from "~/components/diagrams";
 import fm from "front-matter";
 import rehypePrettyCode from "rehype-pretty-code";
@@ -16,36 +17,46 @@ const projectSchema = z.object({
   title: z.string(),
   summary: z.string(),
   year: z.number().int().optional(),
-  /** "public" = code is open on GitHub; "case-study" = private/client work, write-up only */
+  /** Code visibility is independent of the type of work. */
   kind: z.enum(["public", "case-study"]),
+  category: z.enum(["professional", "product", "open-source", "research", "personal"]).optional(),
+  industry: z.string().optional(),
+  status: z.string().optional(),
   tags: z.array(z.string()).default([]),
   stack: z.array(z.string()).default([]),
   role: z.string().optional(),
   featured: z.boolean().default(false),
-  /** order on the home page among featured projects (lowest first); unset sorts last */
+  /** Portfolio order, lowest first within featured and other work. */
   order: z.number().int().optional(),
-  /** screenshot in /public, e.g. "/screenshots/retrorehab.png"; featured projects show a placeholder until set */
+  /** Screenshot in /public, e.g. "/screenshots/retrorehab.png". */
   image: z.string().startsWith("/").optional(),
   imageAlt: z.string().optional(),
   /** a hand-drawn diagram (see components/diagrams.tsx) shown instead of a screenshot */
   diagram: z.enum(diagramNames).optional(),
-  /** set false to hide the "Screenshot coming soon" box on a featured project */
-  placeholder: z.boolean().default(true),
-  /** shown on the home page under "Problems I've solved" (featured projects only) */
+  /** Context and contribution for selected work on the homepage. */
   problem: z.string().optional(),
   solution: z.string().optional(),
   /** headline numbers shown as a strip on the case-study page; only figures the write-up itself supports */
   results: z.array(z.object({ value: z.string(), label: z.string() })).max(4).default([]),
   repo: z.url().optional(),
   demo: z.url().optional(),
+  demoLabel: z.string().optional(),
   draft: z.boolean().default(false),
 });
 
 const postSchema = z.object({
+  format: z.enum(["article", "note"]).default("article"),
+  linkedin: z.url().regex(
+    /^https:\/\/(?:www\.)?linkedin\.com\/(?:posts\/[\w%-]+|feed\/update\/urn:li:(?:activity|share|ugcPost):\d+)\/?(?:\?[^\s#]*)?$/,
+  ).optional(),
+  x: z.url().regex(
+    /^https:\/\/(?:www\.)?(?:x|twitter)\.com\/[\w]{1,15}\/status\/\d+\/?(?:\?[^\s#]*)?$/,
+  ).optional(),
   title: z.string(),
   summary: z.string(),
   cover: z.object({
     path: z.string().regex(/^\/blog\/[a-z0-9-]+\.jpg$/),
+    mobile: z.string().regex(/^\/blog\/[a-z0-9-]+\.webp$/).optional(),
     alt: z.string().trim().min(1),
   }).optional(),
   // YAML turns an unquoted 2026-01-31 into a Date; normalise back to a string
@@ -58,12 +69,12 @@ const postSchema = z.object({
 });
 
 const resumeSchema = z.object({
-  name: z.string(),
-  headline: z.string(),
-  location: z.string(),
-  email: z.string(),
-  linkedin: z.string(),
-  github: z.string(),
+  name: z.literal(site.name),
+  headline: z.literal(site.jobTitle),
+  location: z.literal(site.location.label),
+  email: z.literal(site.email),
+  linkedin: z.literal(site.linkedin.slice(8)),
+  github: z.literal(site.github.slice(8)),
 });
 
 export type ProjectMeta = z.infer<typeof projectSchema> & { slug: string };
@@ -123,17 +134,18 @@ export function getProjects(): ProjectMeta[] {
           throw new Error(`${path}: image "${meta.image}" not found in /public`);
         }
       }
-      return { ...meta, slug: slugOf(path) };
+      const category = meta.category ?? (meta.kind === "public" ? "open-source" : "professional");
+      return { ...meta, category, slug: slugOf(path) };
     })
     .filter((p) => !(isProd && p.draft))
     .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title));
 }
 
-/** The order shown on /projects: client and product work first, then open source; featured first within each. */
+/** Shared by the homepage, projects, next-project links and llms.txt. */
 export function getOrderedProjects(): ProjectMeta[] {
-  const rank = (p: ProjectMeta) => (p.kind === "case-study" ? 0 : 1) * 2 + (p.featured ? 0 : 1);
-  return getProjects().sort(
-    (a, b) => rank(a) - rank(b) || (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title),
+  return getProjects().sort((a, b) =>
+    Number(b.featured) - Number(a.featured) ||
+    (a.order ?? Infinity) - (b.order ?? Infinity),
   );
 }
 
@@ -141,8 +153,10 @@ export function getPosts(): PostMeta[] {
   return Object.entries(postFiles)
     .map(([path, raw]) => {
       const { meta, body } = parse(path, raw, postSchema);
-      if (meta.cover && !existsSync(`public${meta.cover.path}`)) {
-        throw new Error(`${path}: cover "${meta.cover.path}" not found in /public`);
+      for (const image of [meta.cover?.path, meta.cover?.mobile]) {
+        if (image && !existsSync(`public${image}`)) {
+          throw new Error(`${path}: cover "${image}" not found in /public`);
+        }
       }
       return {
         ...meta,

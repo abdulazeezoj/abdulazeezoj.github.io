@@ -11,13 +11,13 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "~/components/ui/sheet";
-import { booking, site } from "~/lib/site";
+import { site } from "~/lib/site";
 import { cn } from "~/lib/utils";
 
 const links = [
-  { to: "/services", label: "Services" },
   { to: "/projects", label: "Projects" },
-  { to: "/blog", label: "Blog" },
+  { to: "/services", label: "Services" },
+  { to: "/blog", label: "Writing" },
   { to: "/about", label: "About" },
 ];
 
@@ -28,16 +28,15 @@ export function SiteHeader() {
       <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
         <Link
           to="/"
-          aria-label={site.name}
-          className="font-display shrink-0 text-base leading-[1.05] font-semibold tracking-tight"
+          className="font-display shrink-0 text-base leading-[1.05] font-semibold tracking-tight max-[360px]:text-sm"
         >
           {site.name.split(" ").map((word) => (
             <span key={word} className="block">
-              {word}
+              {word}{" "}
             </span>
           ))}
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 sm:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
             <NavLink
               key={l.to}
@@ -54,13 +53,13 @@ export function SiteHeader() {
           ))}
           <ThemeToggle />
           <Button asChild size="sm" className="ml-2">
-            <a href={booking.intro.href}>Book a call</a>
+            <Link to="/about#contact">Get in touch</Link>
           </Button>
         </nav>
-        <div className="flex items-center gap-1 sm:hidden">
+        <div className="flex items-center gap-1 md:hidden">
           <ThemeToggle />
-          <Button asChild size="sm">
-            <a href={booking.intro.href}>Book a call</a>
+          <Button asChild size="sm" className="px-3 max-[360px]:text-xs">
+            <Link to="/about#contact">Get in touch</Link>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>

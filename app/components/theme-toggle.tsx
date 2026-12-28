@@ -18,16 +18,21 @@ function apply(theme: Theme) {
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("system");
+  const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
     try {
-      setTheme((localStorage.getItem("theme") as Theme) || "system");
-    } catch {}
+      const saved = localStorage.getItem("theme");
+      setTheme(saved === "light" || saved === "dark" ? saved : "system");
+    } catch {
+      setTheme("system");
+    }
   }, []);
 
   // follow OS changes while on "system"
   useEffect(() => {
+    if (!theme) return;
+    apply(theme);
     if (theme !== "system") return;
     const mq = matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => apply("system");
@@ -52,7 +57,7 @@ export function ThemeToggle() {
           <Moon className="absolute size-4 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" className="[&_[role=menuitem]]:min-h-10">
         <DropdownMenuItem onClick={() => choose("light")}>
           <Sun /> Light
         </DropdownMenuItem>
