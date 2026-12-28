@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Omdena PIND AI Service"
 summary: "A permission-aware knowledge assistant for the PIND portal that answers from approved documents and cites its sources. I build the AI service and run its AWS delivery, in progress with Omdena."
 year: 2026

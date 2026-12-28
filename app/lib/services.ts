@@ -20,7 +20,7 @@ export const services: Service[] = [
     name: "Knowledge assistants (RAG) with access control",
     description:
       "Assistants that answer from your documents and records, cite their sources, and respect who is allowed to see what. Ingestion pipelines, hybrid search, tenant and document-level permissions, evaluation and guardrails.",
-    examples: ["sancopilot", "f13-datastore", "pind-ai-service", "reproguide"],
+    examples: ["sancopilot", "f13-datastore", "reproguide"],
   },
   {
     id: "ai-agents",
@@ -41,7 +41,7 @@ export const services: Service[] = [
     name: "Cloud delivery and DevOps",
     description:
       "Production infrastructure as code on AWS with Terraform, container deployments on ECS, and CI/CD in GitHub Actions with tests, database migrations, health checks and automatic rollback.",
-    examples: ["pind-ai-service", "sancopilot"],
+    examples: ["gridscope", "sancopilot"],
   },
 ];
 

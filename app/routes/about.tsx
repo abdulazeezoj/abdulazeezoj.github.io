@@ -68,7 +68,7 @@ export default function About({ loaderData }: Route.ComponentProps) {
             </div>
           ))}
         </dl>
-        <h2 className="font-display mt-16 text-3xl font-medium tracking-tight">
+        <h2 id="resume" className="font-display mt-16 text-3xl font-medium tracking-tight">
           Résumé
         </h2>
       </section>

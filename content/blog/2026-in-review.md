@@ -12,7 +12,7 @@ I started 2026 with room for a lot of ideas. By the end of it, I was asking a di
 
 ## AI and software engineering
 
-Through Omdena, I worked on the [PIND AI Service](/projects/pind-ai-service/), building the FastAPI backend and handling its AWS delivery. One of the questions I worked through was what should happen when someone opens a saved answer after losing access to its source. A citation tells you where the answer came from. It doesn’t give you permission to read it. The project is still in development.
+Through Omdena, I worked on the PIND AI Service, building the FastAPI backend and handling its AWS delivery. One of the questions I worked through was what should happen when someone opens a saved answer after losing access to its source. A citation tells you where the answer came from. It doesn’t give you permission to read it. The project is still in development.
 
 At Vectuan.ai, I worked on [F13 Datastore](/projects/f13-datastore/), a self-hostable document intelligence platform for enterprise AI applications. Much of that work involved ingestion, hybrid search, and enforcing tenant and document-level permissions.
 

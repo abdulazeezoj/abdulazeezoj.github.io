@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Monovella"
 summary: "A pre-launch women's health platform connecting cycle tracking, specialist consultations and laboratory results in one patient-owned care plan."
 year: 2026
