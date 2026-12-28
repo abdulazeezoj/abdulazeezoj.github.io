@@ -14,25 +14,24 @@ results:
 featured: true
 order: 4
 image: /screenshots/retrorehab.webp
-imageAlt: "RetroRehab's Kangaroo game: the player's webcam image with a kangaroo that follows their movement, a star to collect, and a timer and star score at the top"
+imageAlt: "A still from RetroRehab’s Kangaroo game showing the player behind the game graphics, a kangaroo, a star, a timer and the score."
 problem: "Tracking rehabilitation movement meant wearable sensors."
-solution: "I built the browser interface and real-time tracking so patients can control rehabilitation games with an ordinary camera."
+solution: "At Omdena, I worked on the browser interface and real-time movement tracking for RetroRehab."
 demo: https://games.retrorehab.io
 ---
 
-RetroRehab is a browser-based rehabilitation platform built during my time at Omdena. Patients move, a camera watches, and the game responds. You can try the product at [games.retrorehab.io](https://games.retrorehab.io).
+I worked on RetroRehab as an AI engineer at Omdena. My role covered the browser interface, movement tracking and deployment.
 
 ## The problem
 
-Rehabilitation depends on patients repeating exercises correctly and consistently. Measuring movement usually means wearable sensors, which cost around $300 per patient, and exercises that feel like chores are the ones people stop doing.
+The challenge was to make the game respond to movement in real time using an ordinary camera.
 
-## What I built
+## My contribution
 
-- **Body tracking from a normal camera.** Real-time pose tracking with MediaPipe replaces the wearable sensors entirely.
-- **Real-time interaction.** I designed the tracking-to-game loop so the game responds as the patient moves.
-- **Games as the interface.** I built the browser front end as well as the tracking, so the tracked movement drives the game and the exercise is the play.
-- **Deployment.** I deployed the platform on AWS EC2 behind an Application Load Balancer.
+I used MediaPipe to track body movements from a camera and connected the tracking to the browser game. In the Kangaroo game, the player’s movement controls the kangaroo as it collects stars.
 
-## Results
+I deployed the application on AWS EC2 behind an Application Load Balancer.
 
-The project reported latency below 100 ms and a 60% improvement in patient adherence. The measurement period and comparison group are unavailable here.
+## Reported results
+
+The project reported latency below 100 ms and a 60% improvement in patient adherence. The available figures don’t specify the comparison group or measurement period.

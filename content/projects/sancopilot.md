@@ -17,7 +17,7 @@ featured: true
 order: 1
 diagram: sancopilot-flow
 problem: "A financial-services firm needed its consultants to get answers from internal documents and draft content."
-solution: "I built the web app, API and AWS infrastructure for a financial assistant with source citations and an Outlook add-in."
+solution: "I worked on the web app, API, AWS infrastructure and Outlook integration for a financial services team."
 ---
 
 SanCopilot is an AI assistant for consultants at a financial-services company. It answers questions against the firm's own documents and helps draft client-facing content.
@@ -28,18 +28,14 @@ Consultants spent a large share of their time searching internal material and re
 
 ## My role on the team
 
-I worked as a full-stack AI engineer with the project team. I translated feedback from the business into changes to the assistant and worked across the interface, backend and infrastructure.
+I worked on SanCopilot as a full-stack AI engineer at Intermediate Data Systems. I built the React interface and API, worked on the AWS infrastructure and integrated the assistant with Outlook. I used feedback from the project team to refine how the assistant handled requests.
 
 ## Engineering decisions
 
-- **One workflow across the stack.** I built the React and TypeScript web app as well as the API behind it, so streaming answers, source citations and permissions were designed together instead of handed between teams.
-- **Chat with retrieval.** Claude models served through AWS Bedrock, grounded with Bedrock Knowledge Bases so answers come from the firm's documents rather than the model's memory.
-- **Agentic orchestration.** A ReAct-style loop in the API decides when to search, read or draft, with streaming responses (Server-Sent Events) so answers appear as they are written.
-- **Access control and guardrails.** Fine-grained role-based permissions across documents and features, input and output guardrails around regulated content, and RAG evaluation workflows with production monitoring.
-- **Document handling.** Multi-format uploads stored in S3 and indexed for search.
-- **Outlook add-in.** The assistant is also available inside Microsoft Outlook, where the consultants already work.
-- **Infrastructure.** Terraform-managed AWS: containers on ECS behind a load balancer, PostgreSQL on RDS with Alembic migrations, separate dev, pre-production and production environments.
+A consultant needs to know where an answer came from. I worked on retrieval, source citations and access controls so the assistant could answer from documents the consultant was allowed to read.
 
-## Results
+I implemented input and output guardrails, retrieval evaluation and production monitoring. The Outlook add-in let consultants use the assistant while drafting a message.
 
-The project served more than 800 financial consultants. The team reported a 75% reduction in research time and about 30% lower operating costs. These are results for the product as a whole. The published figures do not specify the baseline or measurement period.
+## Reported results
+
+The project served more than 800 financial consultants. The reported reduction in research time was 75%, with operating costs about 30% lower. The figures cover the whole project. The baseline and measurement period are unspecified.

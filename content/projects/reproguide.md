@@ -18,22 +18,18 @@ image: /screenshots/reproguide.webp
 imageAlt: "The ReproGuide chat screen: past chats on the left, and in the main panel an answer with numbered source documents listed under it, followed by a new question about the causes of abortion in pigs"
 ---
 
-ReproGuide (built under the name FarrPro) is a chatbot for pig farmers. It lets them ask questions in plain language and get answers with pointers to the exact place in the source documentation.
+I worked on ReproGuide at Omdena. The project, developed under the name FarrPro, helps pig farmers find relevant passages in swine reproduction manuals.
 
 ## The problem
 
-Good guidance on swine reproduction exists, but it is buried in long manuals. A farmer with a question in the middle of the day will not read hundreds of pages, and a vague answer with no source is not good enough when animal health is at stake.
+A farmer with a specific question might have to search hundreds of pages for an answer. The assistant links to the page where the farmer can read the original guidance.
 
 ## My contribution
 
-- **Retrieval-augmented generation.** The manuals are split, embedded and stored in a Qdrant vector database. A question retrieves the most similar passages, and the language model answers from those passages only, with citations back to the document.
-- **Conversation memory.** Follow-up questions keep their context.
-- **The application.** I built the React interface and FastAPI backend. Farmers can sign in, return to previous conversations and follow citations back to the source. The backend authenticates requests with JWTs and stores application data in PostgreSQL.
+I built the React interface and FastAPI backend. I worked on sign-in, conversation history and the retrieval workflow that links answers to pages in the manuals.
 
-## Deployment
-
-Four services (nginx, API, web, chatbot) run under Docker Compose on a Google Cloud Compute Engine instance, with nginx handling TLS, Cloud SQL for PostgreSQL and a managed Qdrant for vectors. A GitHub Actions workflow handles deploys.
+The application uses PostgreSQL for conversation history and Qdrant for passage retrieval. The team deployed it on Google Cloud.
 
 ## Result
 
-The assistant searches more than 500 pages of manuals. The project reported roughly 90% retrieval accuracy in its evaluation. That figure measures passage retrieval.
+The project reported roughly 90% retrieval accuracy in its evaluation of passage search across about 500 pages of manuals.

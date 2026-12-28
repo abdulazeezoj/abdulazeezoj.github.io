@@ -49,7 +49,7 @@ export const faqs = [
   },
   {
     q: "How do you handle sensitive data?",
-    a: "I start by identifying who can read or change each record. In F13 Datastore, I enforced access at the API and search layers. In the PIND AI Service, the server checks permissions before retrieving any documents.",
+    a: "I start by identifying who can read or change each record. At Vectuan.ai, I worked on access checks at the API and search layers of F13 Datastore. In the PIND AI Service, the server checks permissions before retrieving any documents.",
   },
   {
     q: "How do you collaborate remotely?",

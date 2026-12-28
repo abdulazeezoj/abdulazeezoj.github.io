@@ -202,17 +202,17 @@ function SanFull() {
 /* ---------- PIND AI Service: access is checked before anything is retrieved ---------- */
 
 const PIND_CLAIM =
-  "The server checks identity, organisation and permissions before searching documents. The assistant cites passages from that search or says when it lacks evidence. Project records are planned for a later phase.";
+  "The service checks access before searching documents. It cites the passages it uses or says when it lacks evidence.";
 
 function PindCompact() {
   const p = "pindc";
   return (
     <svg viewBox="0 0 340 255" role="img" aria-label={PIND_CLAIM} className={svgClass}>
       <Defs p={p} />
-      <Box x={0} y={16} w={90} h={52} dashed lines={["Records", "(planned)"]} />
-      <Box x={0} y={101} w={90} h={52} lines={["Own org's", "documents"]} />
-      <Box x={0} y={186} w={90} h={52} dashed lines={["Other org's", "Public only"]} />
-      <Line p={p} d="M90 42 H112" dashed />
+      <Box x={0} y={16} w={90} h={52} lines={["User", "question"]} />
+      <Box x={0} y={101} w={90} h={52} lines={["Document", "sources"]} />
+      <Box x={0} y={186} w={90} h={52} dashed lines={["Access", "rules"]} />
+      <Line p={p} d="M90 42 H112" />
       <Line p={p} d="M90 127 H112" />
       <Line p={p} d="M90 212 H112" />
       <Box x={112} y={16} w={110} h={223} brand lines={[["Access check", "bold"], ["before any", "muted"], ["retrieval", "muted"]]} />
@@ -227,11 +227,11 @@ function PindFull() {
   return (
     <svg viewBox="0 0 720 300" role="img" aria-label={PIND_CLAIM} className={svgClass}>
       <Defs p={p} />
-      <Box x={0} y={24} w={130} h={52} dashed lines={["Project records", "(planned)"]} />
-      <Box x={0} y={114} w={130} h={52} lines={["Own organisation's", "documents"]} />
-      <Box x={0} y={204} w={130} h={52} dashed lines={["Other organisation's", "Public (Shared) only"]} />
+      <Box x={0} y={24} w={130} h={52} lines={["User question"]} />
+      <Box x={0} y={114} w={130} h={52} lines={["Document sources"]} />
+      <Box x={0} y={204} w={130} h={52} dashed lines={["Access rules"]} />
 
-      <Line p={p} d="M130 50 H160" dashed />
+      <Line p={p} d="M130 50 H160" />
       <Line p={p} d="M130 140 H160" />
       <Line p={p} d="M130 230 H160" />
 
@@ -243,12 +243,12 @@ function PindFull() {
       <text textAnchor="middle" fontSize={12} fill="currentColor">
         <tspan x={245} y={112}>Who is asking</tspan>
         <tspan x={245} y={132}>Which organisation</tspan>
-        <tspan x={245} y={152}>Folder and document access</tspan>
-        <tspan x={245} y={172}>Revoked share: gone at once</tspan>
+        <tspan x={245} y={152}>Which documents</tspan>
+        <tspan x={245} y={172}>they can read</tspan>
       </text>
 
       <Line p={p} d="M330 150 H360" brand />
-      <Box x={360} y={95} w={150} h={110} lines={[["Assistant", "bold"], "searches first,", "only permitted passages", ["(read-only)", "muted"]]} />
+      <Box x={360} y={95} w={150} h={110} lines={[["Assistant", "bold"], "searches first,", "only permitted passages", ["cites sources", "muted"]]} />
 
       <Line p={p} d="M510 150 H525 V80 H540" />
       <Line p={p} d="M510 150 H525 V220 H540" dashed />

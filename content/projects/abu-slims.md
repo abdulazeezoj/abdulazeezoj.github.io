@@ -13,13 +13,13 @@ featured: false
 order: 10
 ---
 
-SIWES (the Students' Industrial Work Experience Scheme) requires 24 weeks of industrial training, recorded in a handwritten logbook that supervisors then sign. I built SLIMS to give students, supervisors and the SIWES unit a shared record of the work and its reviews.
+SIWES (the Students' Industrial Work Experience Scheme) requires 24 weeks of industrial training, recorded in a handwritten logbook that supervisors then sign. I built SLIMS to explore how students, supervisors and the SIWES unit could share a record of the work and its reviews.
 
-## Who it serves
+## Intended workflow
 
 - **Students** record daily activities, attach diagrams, and generate a print-ready physical logbook on demand.
 - **Industry supervisors** give feedback through an email link, with no account to create.
-- **School supervisors** follow progress remotely, and every review is timestamped and kept permanently.
+- **School supervisors** follow progress remotely, and the application timestamps each review.
 - **The SIWES unit** can search training records and trace the reviews behind each entry.
 
 ## Under the hood

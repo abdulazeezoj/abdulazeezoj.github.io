@@ -12,7 +12,7 @@ role: CTO
 featured: true
 order: 3
 problem: "Patients need continuity between everyday health tracking, specialist consultations and laboratory results instead of disconnected records."
-solution: "I led the development of a web app that keeps consultations, prescriptions and lab results together in a patient-owned care plan."
+solution: "As CTO, I led the engineering work on a pre-launch MVP connecting consultations, prescriptions and lab results."
 ---
 
 Monovella is a women's health product for Nigeria. As co-founder and CTO, I led the technical development of its MVP, from product architecture and full-stack implementation to deployment and testing.
@@ -21,14 +21,11 @@ Monovella is a women's health product for Nigeria. As co-founder and CTO, I led 
 
 Health tracking, consultations and laboratory testing often happen in separate systems. Monovella was designed to connect them, with the clinical context and resulting care plan kept together rather than relying on patients to carry information between providers.
 
-## What I built
+## My role as CTO
 
-- **Patient experience.** A responsive web application for cycle and symptom tracking, finding and booking verified clinicians, and accessing consultation outcomes and lab results.
-- **Clinical workflows.** Specialist scheduling, consultation notes, prescriptions, lab requests and results connected through a patient-owned care plan, using FHIR-aligned clinical data structures.
-- **Laboratory workflows.** Test availability, bookings and result uploads, with notifications connecting the patient and requesting specialist.
-- **Secure access.** Provider verification, role-based access, consent and auditability for sensitive health information.
-- **Full-stack architecture.** A TypeScript and React Router web PWA, backed by FastAPI, PostgreSQL and Redis, with background processing and integrated payment flows.
-- **Engineering delivery.** Docker-based local, test, staging and production environments, database migrations, automated checks and deployment workflows.
+I led the design of the application and worked on the React Router interface and FastAPI backend. The team connected cycle tracking, specialist appointments and lab results through a patient-owned care plan.
+
+We used FHIR-aligned records to keep the clinical information consistent across those workflows. We also built provider verification, consent and role-based access into the application.
 
 ## Status
 

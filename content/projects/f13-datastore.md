@@ -5,7 +5,7 @@ year: 2026
 kind: case-study
 category: professional
 industry: "Enterprise software"
-status: "Self-hosted data platform"
+status: "Self-hostable data platform"
 tags: ["Backend & data systems","Security & access control"]
 stack: [FastAPI, OpenSearch, RabbitMQ, Celery, RustFS, Keycloak]
 role: Full-stack AI engineer (contract)
@@ -13,32 +13,19 @@ featured: true
 order: 2
 diagram: f13-isolation
 problem: "Teams need to search across systems without exposing one customer’s records to another."
-solution: "I built a data platform with modular ingestion, hybrid search and access checks at the API and search layers."
+solution: "At Vectuan.ai, I worked on document ingestion, hybrid search and access control across the API and search engine."
 ---
 
-I built F13 Datastore for an enterprise software company. It lets teams connect several document sources and search them from one place. An internal search tool, a customer portal or an AI assistant can use the same platform.
+I worked on F13 Datastore at Vectuan.ai as a full-stack AI engineer. It’s a self-hostable platform for searching documents across different systems.
 
 ## The problem
 
-A retrieval pipeline is only as trustworthy as the store behind it. Enterprise customers have documents in many systems, many tenants share the same platform, and one leaked document across a tenant boundary is a serious incident. The platform has to ingest from external sources, make content searchable several ways, and enforce access control on every request, and it has to be something a customer can host themselves.
+Two people can search for the same thing and be entitled to different results. A search service needs to account for both the organisation a person belongs to and which documents they can read.
 
-## What I built
+## My contribution
 
-- **A modular plugin architecture.** Connector, ingestion and retrieval plugins keep external-source synchronisation, custom document processing and search strategies separate and replaceable.
-- **Flexible search.** Text, keyword, vector and hybrid search over OpenSearch, so retrieval can be tuned to the kind of content and question.
-- **Asynchronous ingestion.** Synchronisation and processing run as background work through RabbitMQ and Celery, with RustFS for object storage.
-- **Authorization-scoped access.** Every API and search operation runs within the caller's permissions.
+I designed plugins for document ingestion, background processing and search. Keeping those parts separate makes it easier to add another source without rewriting the search service.
 
-## Tenant and document isolation
+For hybrid search in OpenSearch, I implemented access checks in both the API and the search engine. The API checks who is making the request. The search engine filters results using the caller’s permissions.
 
-Isolation is enforced in layers rather than in one place:
-
-- Keycloak issues identities; the API validates JWTs over OIDC.
-- Role-based access control decides what a caller may do.
-- Cross-tenant reference checks stop a request in one tenant from pointing at another tenant's data.
-- Document-level access control lists decide which documents a caller may see.
-- OpenSearch document-level security applies the same rules inside the search engine, so a query cannot return what the caller is not allowed to read.
-
-## What the platform supports
-
-Customers can host the platform themselves and add a connector without rewriting the search service. Checking permissions in both the API and the search engine reduces the risk that a mistake in one layer exposes a document.
+That gives applications such as internal search tools and AI assistants a common way to retrieve documents within the user’s access rights.

@@ -27,14 +27,14 @@ I have 5+ years of experience building web products, backend services and data p
 
 *AI Engineer and DevOps, Contract*
 
-- Building the PIND AI Service with FastAPI, PostgreSQL, pgvector, LangGraph, Taskiq and OpenAI. The assistant cites sources and checks organisation and document access before retrieval.
-- Built asynchronous ingestion with retries, usage limits and analytics. Provisioned AWS with Terraform and automated tests, migrations, deployment and rollback in GitHub Actions.
+- Working on the PIND AI Service with FastAPI, PostgreSQL, pgvector, LangGraph, Taskiq and OpenAI. The assistant cites sources and checks organisation and document access before retrieval.
+- Built asynchronous ingestion with retries, usage limits and analytics. Used Terraform and GitHub Actions to automate AWS deployments, testing and rollback.
 
 ### Vectuan.ai | Remote ::: Mar 2026 – Present
 
 *Full-Stack AI Engineer, Contract*
 
-- Built F13 Datastore, a self-hosted document platform using FastAPI, OpenSearch, RabbitMQ, Celery and RustFS. Designed plugins for ingestion, processing and hybrid search.
+- Worked on F13 Datastore, a self-hostable document platform. Designed plugins for ingestion, processing and hybrid search with FastAPI, OpenSearch, RabbitMQ, Celery and RustFS.
 - Enforced tenant and document isolation in the API and search engine with Keycloak, role-based access and document permissions.
 
 ### Monovella | Nigeria ::: 2026
@@ -42,21 +42,21 @@ I have 5+ years of experience building web products, backend services and data p
 *Chief Technology Officer (CTO)*
 
 - Led architecture and full-stack delivery of a pre-launch women's health MVP linking cycle tracking, consultations and lab results in patient-owned care plans.
-- Built the React Router app and FastAPI backend with PostgreSQL, Redis, FHIR-aligned records, consent controls, payments and Docker deployments.
+- Worked on the React Router app and FastAPI backend with PostgreSQL, Redis, FHIR-aligned records, consent controls, payments and Docker deployments.
 
 ### Intermediate Data Systems | Remote, South Africa ::: May 2024 – Feb 2026
 
 *Full-Stack AI Engineer, Contract*
 
-- Built the web app, API and AWS infrastructure for SanCopilot, a team project serving 800+ financial consultants. Integrated Outlook, Bedrock, ECS and RDS PostgreSQL.
+- Built the web app and API for SanCopilot, a team project serving 800+ financial consultants. Worked on Outlook integration and AWS delivery with Bedrock, ECS and RDS PostgreSQL.
 - Implemented access controls, guardrails, retrieval evaluation and production monitoring. The project reported 75% less research time and about 30% lower operating costs.
 
 ### Omdena | Remote, United States ::: Jul 2021 – Apr 2024
 
 *AI Engineer, Contract / Project-Based*
 
-- ReproGuide: Built a cited assistant for 500+ pages of manuals with React, FastAPI, Qdrant and GCP.
-- RetroRehab: Built real-time browser movement tracking with MediaPipe and deployed on AWS EC2.
+- ReproGuide: Built the React interface and FastAPI backend for an assistant that cites farming manuals.
+- RetroRehab: Built browser movement tracking with MediaPipe and deployed the application on AWS EC2.
 - Vegemi: Built a FastAPI service for iOS and Android that matches food preferences to dietary targets using Fineli50.
 
 ## Education
